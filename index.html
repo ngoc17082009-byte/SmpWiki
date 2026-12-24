@@ -3319,7 +3319,7 @@ window.OMEN_ONBOARDING = {
     pc: {
       label: 'PC / Laptop (Modrinth / Prism)',
       chips: 'Intel Core i3 / i5 / i7, AMD Ryzen 3 / 5 / 7 (RAM máy 8GB–16GB, chạy tốt cả iGPU lẫn GPU rời)',
-      note: 'Import thẳng OmenSMP6.mrpack; không cần MobileGlues, Sodium tự tối ưu đồ họa gốc.',
+      note: 'Import thẳng QuangSiuBel.mrpack (gói OmenSMP6); không cần MobileGlues, Sodium tự tối ưu đồ họa gốc.',
       specs: [
         ['Java Runtime', 'Java 21 (64-bit Temurin / Azul)'],
         ['Cấp phát RAM', '4096 – 6144 MB'],
@@ -3349,9 +3349,9 @@ window.OMEN_ONBOARDING = {
 
   androidSteps: [
     {
-      title: '1. Tải file OmenSMP6.mrpack & 2 APK cần thiết',
-      action: 'Tải về máy 3 tệp: gói OmenSMP6.mrpack (~295 KB), Zalith Launcher 2 APK (176.2 MB) và plugin MobileGlues TOWO Fork 2.0.22 APK (18.5 MB). Cài cả hai APK (cho phép cài từ nguồn không xác định nếu Android hỏi).',
-      expect: 'Trong thư mục Download có đủ 2 file .apk đã cài và 1 file OmenSMP6.mrpack nguyên vẹn.',
+      title: '1. Tải file QuangSiuBel.mrpack (gói OmenSMP6) & 2 APK cần thiết',
+      action: 'Tải về máy 3 tệp: gói QuangSiuBel.mrpack (~295 KB), Zalith Launcher 2 APK (176.2 MB) và plugin MobileGlues TOWO Fork 2.0.22 APK (18.5 MB). Cài cả hai APK (cho phép cài từ nguồn không xác định nếu Android hỏi).',
+      expect: 'Trong thư mục Download có đủ 2 file .apk đã cài và 1 file QuangSiuBel.mrpack nguyên vẹn.',
       mistake: 'TUYỆT ĐỐI KHÔNG giải nén file .mrpack thành thư mục ZIP! Modpack phải được nạp nguyên tệp .mrpack vào Zalith.'
     },
     {
@@ -3361,14 +3361,14 @@ window.OMEN_ONBOARDING = {
       mistake: 'Dùng trình duyệt lưu file ở thư mục riêng khiến khó tìm — hãy kiểm tra mục Download hoặc Tải xuống của Chrome.'
     },
     {
-      title: '3. Tìm đúng file OmenSMP6.mrpack',
-      action: 'Xác nhận tên tệp kết thúc bằng đúng đuôi .mrpack. Nếu trình duyệt tự đổi thành OmenSMP6.mrpack.zip, hãy đổi tên bỏ đuôi .zip.',
-      expect: 'Tệp hiển thị đúng là OmenSMP6.mrpack (~295 KB).',
-      mistake: 'Giải nén bằng ZArchiver hoặc tải nhầm file OmenSMP6_Server.mrpack sẽ khiến thiếu mod hiển thị trên client.'
+      title: '3. Tìm đúng file QuangSiuBel.mrpack',
+      action: 'Xác nhận tên tệp kết thúc bằng đúng đuôi .mrpack. Nếu trình duyệt tự đổi thành QuangSiuBel.mrpack.zip, hãy đổi tên bỏ đuôi .zip.',
+      expect: 'Tệp hiển thị đúng là QuangSiuBel.mrpack (~295 KB).',
+      mistake: 'Giải nén bằng ZArchiver hoặc tải nhầm file Server sẽ khiến thiếu mod hiển thị trên client.'
     },
     {
       title: '4. Chạm vào file .mrpack',
-      action: 'Chạm nhẹ một lần vào file OmenSMP6.mrpack (trên ZArchiver có thể chọn Xem / Mở hoặc nhấn giữ → Mở bằng).',
+      action: 'Chạm nhẹ một lần vào file QuangSiuBel.mrpack (trên ZArchiver có thể chọn Xem / Mở hoặc nhấn giữ → Mở bằng).',
       expect: 'Android bật hộp thoại chọn ứng dụng xử lý tệp.',
       mistake: 'Nếu hệ thống tự mở thẳng bằng trình đọc ZIP, bạn cần xóa ứng dụng mặc định trong Cài đặt → Ứng dụng → Ứng dụng đó → Mở theo mặc định.'
     },
@@ -3424,8 +3424,8 @@ window.OMEN_ONBOARDING = {
       mistake: 'Dùng Java 17 hoặc Java 8 cũ sẽ báo lỗi ngay lập tức vì Minecraft 1.21.1 bắt buộc Java 21.'
     },
     {
-      title: 'Import trực tiếp gói OmenSMP6.mrpack',
-      action: 'Trong Modrinth App / Prism Launcher: bấm Add Instance → Import from file → chọn file OmenSMP6.mrpack. Launcher tự cài Minecraft 1.21.1, Fabric Loader 0.20.1, tải 124 mod và chép sẵn toàn bộ config + options.txt.',
+      title: 'Import trực tiếp gói QuangSiuBel.mrpack (OmenSMP6)',
+      action: 'Trong Modrinth App / Prism Launcher: bấm Add Instance → Import from file → chọn file QuangSiuBel.mrpack. Launcher tự cài Minecraft 1.21.1, Fabric Loader 0.20.1, tải 124 mod và chép sẵn toàn bộ config + options.txt.',
       expect: 'Instance mới tạo có đúng Fabric 0.20.1, 124 file .jar và không có dấu chấm than lỗi.',
       mistake: 'Đừng tự bấm "Update All Mods" sau khi import! Cập nhật lệch phiên bản (đặc biệt TaCZ, LevelZ, First Aid) có thể gây lỗi không vào được server.'
     },
@@ -3461,7 +3461,7 @@ window.OMEN_ONBOARDING = {
 
   verifyChecklist: [
     'Đã cài đúng phiên bản Minecraft 1.21.1 + Fabric Loader 0.20.1.',
-    'Đã import nguyên file OmenSMP6.mrpack (đủ 124 mod, không tự update lẻ).',
+    'Đã import nguyên file QuangSiuBel.mrpack (gói OmenSMP6 — đủ 124 mod, không tự update lẻ).',
     'Đã chọn Java 21 (Internal-21 trên Android / Temurin 21 trên PC) và cấp RAM đúng bảng cấu hình máy.',
     'Trên Android: đã cài MobileGlues 2.0.22, bật BaseVertex = Adopt anyway và tắt 3 mục Extension cuối.',
     'Đã vào được server, đăng ký /register thành công và nhìn thấy cả thanh tim vanilla lẫn sơ đồ First Aid góc dưới trái.',
@@ -10199,7 +10199,7 @@ window.OMEN_CHANGELOG = [
               <span class="badge badge-amber">Giai đoạn 1 · Nether khóa</span>
             </div>
             <div>
-              <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">Địa chỉ Server (cần Admin xác nhận IP chính thức)</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">${srv.ipNeedsAdminConfirm ? 'Địa chỉ Server (cần Admin xác nhận IP chính thức)' : `IP Chính thức (Java ${esc(srv.mcVersion)}) · Đã xác nhận`}</div>
               <div class="connect-ip-box">
                 <span class="connect-ip-val">${esc(srv.serverIp)}</span>
                 <button type="button" class="btn btn-sm" data-copy="${esc(srv.serverIp)}" data-clabel="IP Server">${IC.copy}<span>Chép</span></button>
@@ -10288,7 +10288,7 @@ window.OMEN_CHANGELOG = [
         <div class="section-head"><h2 id="connect-box">Kết nối nhanh vào Server</h2></div>
         <div class="grid-2">
           <div class="card">
-            <span class="badge badge-safe" style="margin-bottom:8px">IP chính thức · Online 24/7</span>
+            <span class="badge ${srv.ipNeedsAdminConfirm ? 'badge-amber' : 'badge-safe'}" style="margin-bottom:8px">${srv.ipNeedsAdminConfirm ? 'Cần Admin cập nhật IP chính thức' : `IP Chính thức (Java ${esc(srv.mcVersion)}) · Đã xác nhận`}</span>
             <h3>Địa chỉ Server (${esc(srv.mcVersion)} · ${esc(srv.loader)})</h3>
             <div class="code-box">
               <pre>${esc(srv.serverIp)}</pre>
@@ -10320,7 +10320,7 @@ window.OMEN_CHANGELOG = [
       ${renderBreadcrumb([{ label: 'Trang chủ', route: '#/home' }, { label: 'Bắt đầu — Cài đặt' }])}
       ${renderPageHeader(
         'Hướng dẫn Cài đặt từ A–Z (Android & PC)',
-        'Làm theo đúng từng bước bên dưới để nhập gói OmenSMP6.mrpack (124 mod), cấu hình Java 21 + RAM + MobileGlues và vào server thành công ngay lần đầu.',
+        'Làm theo đúng từng bước bên dưới để nhập gói QuangSiuBel.mrpack (gói OmenSMP6 · 124 mod), cấu hình Java 21 + RAM + MobileGlues và vào server thành công ngay lần đầu.',
         '#/start', 'Bắt đầu',
         '<span class="badge badge-hazard">Minecraft 1.21.1</span><span class="badge">Fabric 0.20.1</span><span class="badge badge-safe">Java 21</span>'
       )}
@@ -10362,11 +10362,11 @@ window.OMEN_CHANGELOG = [
             </div>
           </div>
           <figure class="schematic-box" aria-label="Sơ đồ minh họa mở trực tiếp file .mrpack bằng Zalith Launcher 2">
-            <div class="mrpack-flow-grid" role="list" aria-label="Luồng 4 bước cài OmenSMP6.mrpack">
+            <div class="mrpack-flow-grid" role="list" aria-label="Luồng 4 bước cài QuangSiuBel.mrpack">
               <div class="mrpack-flow-step" role="listitem">
                 <span class="mrpack-flow-num">BƯỚC 1</span>
                 <span class="mrpack-flow-title">Downloads</span>
-                <span class="mrpack-flow-sub">OmenSMP6.mrpack</span>
+                <span class="mrpack-flow-sub">QuangSiuBel.mrpack</span>
               </div>
               <div class="mrpack-flow-step" role="listitem">
                 <span class="mrpack-flow-num">BƯỚC 2</span>
@@ -11098,13 +11098,13 @@ window.OMEN_CHANGELOG = [
         <h2 id="server-connect">1. Địa chỉ kết nối &amp; Cộng đồng Discord</h2>
         <div class="grid-2" style="margin-top:12px">
           <div class="card">
-            <span class="badge badge-safe" style="margin-bottom:8px">IP chính thức · Online 24/7</span>
+            <span class="badge ${srv.ipNeedsAdminConfirm ? 'badge-amber' : 'badge-safe'}" style="margin-bottom:8px">${srv.ipNeedsAdminConfirm ? 'Cần Admin xác nhận IP chính thức' : `IP Chính thức (Java ${esc(srv.mcVersion)}) · Đã xác nhận`}</span>
             <h3>Server IP</h3>
             <div class="code-box">
               <pre>${esc(srv.serverIp)}</pre>
               <button type="button" class="btn btn-sm" data-copy="${esc(srv.serverIp)}" data-clabel="IP Server">${IC.copy}<span>Chép</span></button>
             </div>
-            <p style="font-size:0.86rem;margin:0">Yêu cầu cài đúng <code>OmenSMP6.mrpack</code> (124 mod). Hỗ trợ cả chính chủ và offline (Zalia Better).</p>
+            <p style="font-size:0.86rem;margin:0">Yêu cầu cài đúng <code>QuangSiuBel.mrpack</code> (gói OmenSMP6 · 124 mod). Hỗ trợ cả chính chủ và offline (Zalia Better).</p>
           </div>
           <div class="card">
             <span class="badge badge-safe" style="margin-bottom:8px">Mc2Discord Active</span>
