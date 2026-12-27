@@ -14,6 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>
   <style>
 /* ==========================================================================
    OmenSMP6 Survival Encyclopedia — Indigo / Blue-Violet Dark Design System
@@ -2935,6 +2937,381 @@ html.reduced-motion .status-dot::before {
     max-width: 100%;
   }
   .connect-meta-list { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   Modrinth-Style Mod Detail Layout (#/mod/:id) — Indigo / Slate Dark Theme
+   ========================================================================== */
+.mr-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  padding: var(--s-5);
+  border-radius: var(--r-lg);
+  background: var(--surface-panel);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: var(--s-4);
+}
+.mr-header-left {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.mr-header .mod-icon-lg,
+.mr-header .mod-icon-fallback.lg {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--r-md);
+}
+.mr-head-info {
+  min-width: 0;
+  flex: 1;
+}
+.mr-head-info h1 {
+  margin: 0 0 var(--s-1);
+  font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+  line-height: 1.22;
+}
+.mr-lead {
+  margin: 0 0 var(--s-3);
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.mr-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+}
+.mr-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+}
+.mr-stat svg { color: var(--accent-primary-light); flex-shrink: 0; }
+.mr-stat-lbl {
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+.mr-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+  flex-shrink: 0;
+}
+.mr-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: var(--s-5);
+  align-items: start;
+}
+.mr-main,
+.mr-aside {
+  min-width: 0;
+}
+.mr-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: var(--s-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.mr-tabs::-webkit-scrollbar { display: none; }
+.mr-tab {
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: var(--r-sm) var(--r-sm) 0 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  transition: color var(--dur-fast) var(--ease-std), background var(--dur-fast) var(--ease-std), border-color var(--dur-fast) var(--ease-std);
+}
+.mr-tab:hover {
+  color: var(--text-primary);
+  background: var(--surface-interactive);
+}
+.mr-tab.active {
+  color: var(--accent-primary-light);
+  border-bottom-color: var(--accent-primary);
+  background: var(--accent-primary-soft);
+}
+.mr-tab-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 1px 7px;
+  border-radius: var(--r-pill);
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+}
+.mr-panel[hidden] { display: none; }
+.mr-side-card {
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  margin-bottom: var(--s-4);
+}
+.mr-side-title {
+  margin: 0 0 var(--s-3);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.mr-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.mr-meta-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-2);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  padding-bottom: var(--s-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.mr-meta-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.mr-meta-key { color: var(--text-muted); flex-shrink: 0; }
+.mr-meta-val {
+  color: var(--text-primary);
+  font-weight: 500;
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.mr-ext-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.mr-ext-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-height: 40px;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background var(--dur-fast) var(--ease-std), border-color var(--dur-fast) var(--ease-std), color var(--dur-fast) var(--ease-std);
+}
+.mr-ext-link:hover {
+  background: var(--surface-interactive);
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+}
+.mr-ext-link span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.mr-skeleton-line {
+  height: 14px;
+  border-radius: var(--r-xs);
+  background: var(--surface-elevated);
+  margin-bottom: var(--s-3);
+}
+.mr-fallback-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+.mr-fallback-note p { margin: 0; }
+
+/* Rendered Modrinth Markdown Body */
+.mr-markdown {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+.mr-markdown > :first-child { margin-top: 0; }
+.mr-markdown > :last-child { margin-bottom: 0; }
+.mr-markdown h1,
+.mr-markdown h2,
+.mr-markdown h3,
+.mr-markdown h4,
+.mr-markdown h5 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  margin: var(--s-5) 0 var(--s-2);
+  line-height: 1.3;
+}
+.mr-markdown h1 { font-size: 1.45rem; padding-bottom: var(--s-2); border-bottom: 1px solid var(--border-subtle); }
+.mr-markdown h2 { font-size: 1.22rem; padding-bottom: var(--s-1); border-bottom: 1px solid var(--border-subtle); }
+.mr-markdown h3 { font-size: 1.05rem; }
+.mr-markdown p { margin: 0 0 var(--s-3); }
+.mr-markdown a {
+  color: var(--accent-primary-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mr-markdown a:hover { color: var(--p-indigo-300); }
+.mr-markdown img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+  margin: var(--s-1) var(--s-1) var(--s-1) 0;
+  vertical-align: middle;
+}
+.mr-markdown p > img:only-child {
+  display: block;
+  margin: var(--s-3) 0;
+  border: 1px solid var(--border-subtle);
+}
+.mr-markdown ul,
+.mr-markdown ol {
+  margin: 0 0 var(--s-3);
+  padding-left: var(--s-5);
+}
+.mr-markdown li { margin-bottom: var(--s-1); }
+.mr-markdown blockquote {
+  margin: var(--s-3) 0;
+  padding: var(--s-3) var(--s-4);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+}
+.mr-markdown blockquote > :last-child { margin-bottom: 0; }
+.mr-markdown code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 2px 6px;
+  border-radius: var(--r-xs);
+  background: var(--surface-recessed);
+  border: 1px solid var(--border-subtle);
+  color: var(--p-indigo-300);
+}
+.mr-markdown pre {
+  margin: var(--s-3) 0;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--surface-recessed);
+  border: 1px solid var(--border-default);
+  overflow-x: auto;
+  max-width: 100%;
+}
+.mr-markdown pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+}
+.mr-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: var(--s-3) 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md);
+}
+.mr-markdown table {
+  width: 100%;
+  min-width: 320px;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+.mr-markdown th,
+.mr-markdown td {
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+.mr-markdown th {
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.mr-markdown tr:last-child td { border-bottom: 0; }
+.mr-markdown details {
+  margin: var(--s-3) 0;
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  background: var(--surface-elevated);
+}
+.mr-markdown details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-primary);
+  min-height: 32px;
+  display: list-item;
+}
+.mr-markdown details[open] > summary { margin-bottom: var(--s-2); }
+.mr-markdown hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: var(--s-5) 0;
+}
+.mr-source-foot {
+  margin-top: var(--s-4);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+@media (max-width: 960px) {
+  .mr-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .mr-header { padding: var(--s-4); }
+  .mr-header .mod-icon-lg,
+  .mr-header .mod-icon-fallback.lg { width: 56px; height: 56px; }
+  .mr-header-actions { width: 100%; }
+  .mr-ext-link { min-height: 44px; }
 }
 
 </style>
@@ -9571,6 +9948,11 @@ window.OMEN_CHANGELOG = [
   const STORAGE_BOOKMARKS = 'omensmp6_wiki_bookmarks_v2';
   const STORAGE_CHECKS = 'omensmp6_wiki_checks_v2';
   const STORAGE_MOTION = 'omensmp6_wiki_reduced_motion_v1';
+  const STORAGE_MR_PREFIX = 'omensmp6_mr_v1_';
+  const MR_CACHE_TTL = 24 * 60 * 60 * 1000;
+  const mrMemCache = new Map();
+  const mrGalleryCache = {};
+  let modFetchToken = 0;
 
   // Crisp consistent SVG icons (stroke-width 1.8, aria-hidden="true" by default)
   const IC = {
@@ -10747,6 +11129,387 @@ window.OMEN_CHANGELOG = [
     `;
   }
 
+  function getModrinthSlug(m) {
+    const med = getModMedia(m.id);
+    if (med && med.slug) return med.slug;
+    if (m.url) {
+      const match = String(m.url).match(/modrinth\.com\/(?:mod|plugin|datapack|project)\/([^/?#]+)/i);
+      if (match) return match[1];
+    }
+    return null;
+  }
+
+  function fmtCompactNum(n) {
+    const num = Number(n);
+    if (!Number.isFinite(num) || num < 0) return '—';
+    if (num >= 1e6) return (num / 1e6).toFixed(num >= 1e7 ? 1 : 2).replace(/\.0+$/, '') + 'M';
+    if (num >= 1e3) return (num / 1e3).toFixed(num >= 1e4 ? 1 : 1).replace(/\.0$/, '') + 'K';
+    return String(Math.round(num));
+  }
+
+  function translateMrSide(val) {
+    const map = { required: 'Bắt buộc', optional: 'Tùy chọn', unsupported: 'Không cần', unknown: 'Không rõ' };
+    return map[val] || val || '—';
+  }
+
+  function readModrinthCache(slug) {
+    if (!slug) return null;
+    const now = Date.now();
+    const mem = mrMemCache.get(slug);
+    if (mem && (now - mem.ts) < MR_CACHE_TTL) return mem.data;
+    const stored = loadJSON(STORAGE_MR_PREFIX + slug, null);
+    if (stored && typeof stored === 'object' && stored.data && (now - Number(stored.ts || 0)) < MR_CACHE_TTL) {
+      mrMemCache.set(slug, stored);
+      return stored.data;
+    }
+    return null;
+  }
+
+  function writeModrinthCache(slug, raw) {
+    if (!slug || !raw || typeof raw !== 'object') return null;
+    const compact = {
+      id: raw.id || '',
+      slug: raw.slug || slug,
+      title: raw.title || '',
+      description: raw.description || '',
+      body: typeof raw.body === 'string' ? raw.body : '',
+      downloads: Number(raw.downloads || 0),
+      followers: Number(raw.followers || 0),
+      client_side: raw.client_side || '',
+      server_side: raw.server_side || '',
+      license: raw.license ? { id: raw.license.id || '', name: raw.license.name || '', url: raw.license.url || '' } : null,
+      categories: Array.isArray(raw.categories) ? raw.categories.slice(0, 12) : [],
+      additional_categories: Array.isArray(raw.additional_categories) ? raw.additional_categories.slice(0, 8) : [],
+      loaders: Array.isArray(raw.loaders) ? raw.loaders.slice(0, 8) : [],
+      game_versions: Array.isArray(raw.game_versions) ? raw.game_versions.slice(-20) : [],
+      issues_url: raw.issues_url || '',
+      source_url: raw.source_url || '',
+      wiki_url: raw.wiki_url || '',
+      discord_url: raw.discord_url || '',
+      icon_url: raw.icon_url || '',
+      gallery: Array.isArray(raw.gallery)
+        ? raw.gallery.slice().sort((a, b) => (a.ordering || 0) - (b.ordering || 0)).slice(0, 20).map(g => ({
+            url: g.raw_url || g.url || '',
+            thumb: (g.url && !/\.gif(\?|$)/i.test(g.url)) ? g.url : '',
+            title: g.title || '',
+            desc: g.description || '',
+            featured: !!g.featured
+          }))
+        : []
+    };
+    const entry = { ts: Date.now(), data: compact };
+    mrMemCache.set(slug, entry);
+    try {
+      localStorage.setItem(STORAGE_MR_PREFIX + slug, JSON.stringify(entry));
+    } catch (_) {
+      try {
+        const keys = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(STORAGE_MR_PREFIX)) keys.push(k);
+        }
+        keys.slice(0, Math.max(5, Math.ceil(keys.length / 2))).forEach(k => localStorage.removeItem(k));
+        localStorage.setItem(STORAGE_MR_PREFIX + slug, JSON.stringify(entry));
+      } catch (__) { /* storage unavailable or full — memory cache still active */ }
+    }
+    return compact;
+  }
+
+  function getEffectiveGallery(modId) {
+    if (mrGalleryCache[modId] && mrGalleryCache[modId].length) return mrGalleryCache[modId];
+    const med = getModMedia(modId);
+    return (med && med.gallery && med.gallery.length) ? med.gallery : [];
+  }
+
+  function renderModGalleryPanel(m, gallery, iconUrl, licenseText) {
+    if (!gallery || !gallery.length) {
+      return `<div class="card"><p style="margin:0;color:var(--text-muted)">Mod này hiện chưa có ảnh chụp thư viện chính thức.</p></div>`;
+    }
+    const coverIdx = gallery.findIndex(g => g.thumb && !/\.gif(\?|$)/i.test(g.thumb) && !/\.gif(\?|$)/i.test(g.url));
+    const cover = coverIdx >= 0 ? gallery[coverIdx] : null;
+    const coverHtml = cover
+      ? `<div class="mod-cover" style="margin-top:0">
+          <button type="button" class="mod-cover-btn" data-lb-mod="${esc(m.id)}" data-lb-idx="${coverIdx}" data-lb-title="${esc(m.name)}" aria-label="Phóng to ảnh bìa ${esc(m.name)}">
+            <img src="${esc(cover.thumb)}" alt="${esc(cover.title || ('Ảnh chính thức ' + m.name))}" decoding="async" onerror="this.closest('.mod-cover').style.display='none'">
+            <div class="mod-cover-overlay">
+              <span class="mod-cover-caption">${esc(cover.title || m.name)}</span>
+              <span class="mod-cover-meta">${gallery.length} ảnh · Bấm để phóng to</span>
+            </div>
+          </button>
+        </div>`
+      : '';
+    const staticIcon = iconUrl && !/\.gif(\?|$)/i.test(iconUrl) ? iconUrl : '';
+    const tilesHtml = `<div class="gallery-grid">
+      ${gallery.map((g, i) => `<button type="button" class="gallery-tile" data-lb-mod="${esc(m.id)}" data-lb-idx="${i}" data-lb-title="${esc(m.name)}" aria-label="Phóng to ảnh ${i + 1} của ${esc(m.name)}: ${esc(g.title || m.name)}">
+        <div class="gallery-tile-img">
+          ${(!g.thumb || /\.gif(\?|$)/i.test(g.thumb))
+            ? `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;height:100%">${staticIcon ? `<img src="${esc(staticIcon)}" alt="${esc(m.name)}" style="width:40px;height:40px;border-radius:8px;object-fit:cover" loading="lazy" decoding="async">` : ''}<span class="badge badge-info">Xem ảnh động trong Lightbox</span></div>`
+            : `<img src="${esc(g.thumb)}" alt="${esc(g.title || ('Ảnh minh họa ' + m.name))}" loading="lazy" decoding="async" onerror="this.closest('.gallery-tile').style.display='none'">`}
+        </div>
+        <span class="gallery-tile-cap">${esc(g.title || ('Ảnh chính thức #' + (i + 1)))}</span>
+      </button>`).join('')}
+    </div>`;
+    return `${coverHtml}${tilesHtml}<div class="gallery-attr">Nguồn: Modrinth API v2 · Giấy phép: ${esc(licenseText || 'Theo trang dự án')}</div>`;
+  }
+
+  function renderModrinthStatsHtml(m, catLbl, mr) {
+    const dlHtml = mr
+      ? `<span class="mr-stat" title="Lượt tải trên Modrinth">${IC.download}<span>${esc(fmtCompactNum(mr.downloads))}</span><span class="mr-stat-lbl">lượt tải</span></span>
+         <span class="mr-stat" title="Người theo dõi trên Modrinth">${IC.heart}<span>${esc(fmtCompactNum(mr.followers))}</span><span class="mr-stat-lbl">theo dõi</span></span>`
+      : '';
+    const sideText = mr && (mr.client_side || mr.server_side)
+      ? `Client: ${translateMrSide(mr.client_side)} · Server: ${translateMrSide(mr.server_side)}`
+      : m.side;
+    return `${dlHtml}
+      <span class="badge badge-info">${esc(sideText)}</span>
+      <span class="badge">${esc(catLbl)}</span>
+      ${m.tuned ? '<span class="badge badge-primary">Có cấu hình riêng OmenSMP6</span>' : '<span class="badge badge-safe">Cấu hình gốc chuẩn</span>'}`;
+  }
+
+  function renderModrinthSidebarHtml(m, media, mr) {
+    const catLbl = window.OMEN_MOD_CATS[m.cat] || m.cat;
+    const srv = window.OMEN_ONBOARDING && window.OMEN_ONBOARDING.server ? window.OMEN_ONBOARDING.server : { mcVersion: '1.21.1', loader: 'Fabric' };
+    const loaders = mr && mr.loaders && mr.loaders.length ? mr.loaders : ['fabric'];
+    const allCats = mr ? Array.from(new Set([...(mr.categories || []), ...(mr.additional_categories || [])])) : [];
+    const licName = (mr && mr.license && (mr.license.name || mr.license.id)) || (media && media.license) || 'Theo tệp gốc';
+    const licUrl = mr && mr.license && mr.license.url ? safeHref(mr.license.url) : '#';
+
+    const links = [];
+    const mrSlug = getModrinthSlug(m);
+    if (mrSlug) {
+      links.push({ label: 'Trang Modrinth gốc', url: `https://modrinth.com/project/${encodeURIComponent(mrSlug)}` });
+    } else if (m.url) {
+      const isCf = /curseforge/i.test(m.url);
+      links.push({ label: isCf ? 'Trang CurseForge gốc' : 'Trang dự án gốc', url: m.url });
+    }
+    if (mr && mr.wiki_url) links.push({ label: 'Wiki chính thức', url: mr.wiki_url });
+    if (mr && mr.source_url) links.push({ label: 'Mã nguồn (Source)', url: mr.source_url });
+    if (mr && mr.issues_url) links.push({ label: 'Báo lỗi (Issues)', url: mr.issues_url });
+    if (mr && mr.discord_url) links.push({ label: 'Discord cộng đồng', url: mr.discord_url });
+
+    return `
+      <section class="mr-side-card">
+        <h2 class="mr-side-title">Tương thích</h2>
+        <div class="mr-meta-list">
+          <div class="mr-meta-row">
+            <span class="mr-meta-key">Minecraft</span>
+            <span class="mr-meta-val"><span class="badge badge-safe">${esc(srv.mcVersion)}</span></span>
+          </div>
+          <div class="mr-meta-row">
+            <span class="mr-meta-key">Loader</span>
+            <span class="mr-meta-val"><div class="chip-row" style="justify-content:flex-end">${loaders.map(ld => `<span class="badge ${ld === 'fabric' ? 'badge-primary' : ''}">${esc(ld.charAt(0).toUpperCase() + ld.slice(1))}</span>`).join('')}</div></span>
+          </div>
+          <div class="mr-meta-row">
+            <span class="mr-meta-key">Client</span>
+            <span class="mr-meta-val">${esc(mr && mr.client_side ? translateMrSide(mr.client_side) : m.side)}</span>
+          </div>
+          <div class="mr-meta-row">
+            <span class="mr-meta-key">Server</span>
+            <span class="mr-meta-val">${esc(mr && mr.server_side ? translateMrSide(mr.server_side) : (m.sourceType === 'server' ? 'Chỉ Server' : 'Cài chung gói'))}</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="mr-side-card">
+        <h2 class="mr-side-title">Giấy phép &amp; Danh mục</h2>
+        <div class="mr-meta-list">
+          <div class="mr-meta-row">
+            <span class="mr-meta-key">Giấy phép</span>
+            <span class="mr-meta-val">${licUrl !== '#' ? `<a href="${esc(licUrl)}" target="_blank" rel="noopener noreferrer">${esc(licName)} ${IC.ext}</a>` : `<code>${esc(licName)}</code>`}</span>
+          </div>
+          <div class="mr-meta-row">
+            <span class="mr-meta-key">Phân phối</span>
+            <span class="mr-meta-val">${m.sourceType === 'mrpack' ? 'QuangSiuBel.mrpack' : 'Chỉ Server OmenSMP6'}</span>
+          </div>
+        </div>
+        <div class="chip-row" style="margin-top:12px">
+          ${allCats.length
+            ? allCats.map(c => `<span class="badge">${esc(c.replace(/-/g, ' '))}</span>`).join('')
+            : `<span class="badge">${esc(catLbl)}</span>`}
+        </div>
+      </section>
+
+      ${links.length ? `<section class="mr-side-card">
+        <h2 class="mr-side-title">Liên kết ngoài</h2>
+        <div class="mr-ext-links">
+          ${links.map(lk => `<a class="mr-ext-link" href="${esc(safeHref(lk.url))}" target="_blank" rel="noopener noreferrer"><span>${esc(lk.label)}</span>${IC.ext}</a>`).join('')}
+        </div>
+      </section>` : ''}
+    `;
+  }
+
+  function switchModTab(tabName) {
+    const valid = ['desc', 'omen', 'gallery'].includes(tabName) ? tabName : 'omen';
+    document.querySelectorAll('[data-mr-tab]').forEach(btn => {
+      const act = btn.getAttribute('data-mr-tab') === valid;
+      btn.classList.toggle('active', act);
+      btn.setAttribute('aria-selected', String(act));
+    });
+    const panels = {
+      desc: document.getElementById('mrPanelDesc'),
+      omen: document.getElementById('mrPanelOmen'),
+      gallery: document.getElementById('mrPanelGallery')
+    };
+    Object.entries(panels).forEach(([k, el]) => {
+      if (el) el.hidden = k !== valid;
+    });
+  }
+
+  function renderModrinthMarkdownInto(container, bodyMd, slug) {
+    if (!container) return false;
+    const hasMarked = typeof window.marked !== 'undefined' && typeof window.marked.parse === 'function';
+    const hasPurify = typeof window.DOMPurify !== 'undefined' && typeof window.DOMPurify.sanitize === 'function';
+    if (!hasMarked || !hasPurify || !bodyMd || !bodyMd.trim()) return false;
+    try {
+      const rawHtml = window.marked.parse(bodyMd, { gfm: true, breaks: false });
+      const cleanHtml = window.DOMPurify.sanitize(rawHtml, {
+        ADD_TAGS: ['details', 'summary'],
+        ADD_ATTR: ['open', 'align'],
+        FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed', 'form', 'input', 'textarea', 'select', 'button'],
+        FORBID_ATTR: ['style', 'onerror', 'onload', 'onclick']
+      });
+      container.innerHTML = `<div class="card">
+        <div class="mr-markdown" id="mrMdContent">${cleanHtml}</div>
+        <div class="mr-source-foot">
+          <span>Nội dung lấy trực tiếp từ Modrinth API v2 (đệm 24 giờ)</span>
+          <a href="${esc(safeHref('https://modrinth.com/project/' + encodeURIComponent(slug)))}" target="_blank" rel="noopener noreferrer">Xem bản gốc trên Modrinth ${IC.ext}</a>
+        </div>
+      </div>`;
+      const mdRoot = container.querySelector('#mrMdContent');
+      if (mdRoot) {
+        mdRoot.querySelectorAll('a[href]').forEach(a => {
+          const href = a.getAttribute('href') || '';
+          if (href.startsWith('#')) return;
+          const safe = /^mailto:/i.test(href) ? href : safeHref(href);
+          a.setAttribute('href', safe);
+          if (/^https?:\/\//i.test(safe)) {
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener noreferrer');
+          }
+        });
+        mdRoot.querySelectorAll('img').forEach(img => {
+          const src = safeHref(img.getAttribute('src') || '');
+          if (src === '#') { img.remove(); return; }
+          img.setAttribute('src', src);
+          img.setAttribute('loading', 'lazy');
+          img.setAttribute('decoding', 'async');
+        });
+        mdRoot.querySelectorAll('table').forEach(tbl => {
+          if (tbl.parentElement && tbl.parentElement.classList.contains('mr-table-scroll')) return;
+          const wrap = document.createElement('div');
+          wrap.className = 'mr-table-scroll';
+          tbl.parentNode.insertBefore(wrap, tbl);
+          wrap.appendChild(tbl);
+        });
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function hydrateModDetail(id, forceRefresh = false) {
+    const m = window.OMEN_MODS.find(x => x.id === id);
+    if (!m) return;
+    const mrSlug = getModrinthSlug(m);
+    if (!mrSlug) return;
+    const token = modFetchToken;
+    const media = getModMedia(m.id);
+    const catLbl = window.OMEN_MOD_CATS[m.cat] || m.cat;
+
+    const applyData = (mr) => {
+      if (token !== modFetchToken) return;
+      const statsEl = document.getElementById('mrHeaderStats');
+      if (statsEl) statsEl.innerHTML = renderModrinthStatsHtml(m, catLbl, mr);
+      const iconBox = document.getElementById('mrHeaderIcon');
+      if (iconBox && mr.icon_url && iconBox.querySelector('.mod-icon-fallback')) {
+        const safeIcon = safeHref(mr.icon_url);
+        if (safeIcon !== '#') {
+          iconBox.innerHTML = `<img class="mod-icon mod-icon-lg" src="${esc(safeIcon)}" alt="Biểu tượng ${esc(m.name)}" width="72" height="72" decoding="async" data-fb-init="${esc(getModInitials(m.name))}" data-fb-cls="mod-icon-fallback lg">`;
+        }
+      }
+      const sideEl = document.getElementById('mrSidebar');
+      if (sideEl) sideEl.innerHTML = renderModrinthSidebarHtml(m, media, mr);
+
+      if (mr.gallery && mr.gallery.length) {
+        mrGalleryCache[m.id] = mr.gallery;
+        const galCnt = document.getElementById('mrGalleryCount');
+        if (galCnt) galCnt.textContent = String(mr.gallery.length);
+        const galPanel = document.getElementById('mrPanelGallery');
+        if (galPanel) {
+          const licLbl = (mr.license && (mr.license.name || mr.license.id)) || (media && media.license) || 'Modrinth';
+          galPanel.innerHTML = renderModGalleryPanel(m, mr.gallery, mr.icon_url || (media && media.icon) || '', licLbl);
+        }
+      }
+
+      const descPanel = document.getElementById('mrPanelDesc');
+      const ok = renderModrinthMarkdownInto(descPanel, mr.body, mr.slug || mrSlug);
+      if (!ok) {
+        if (descPanel) {
+          descPanel.innerHTML = `<div class="card mr-fallback-note">
+            <p>Không thể dựng phần mô tả Markdown từ Modrinth ngay lúc này. Bạn có thể xem toàn bộ hướng dẫn tiếng Việt ở tab <strong>Cấu hình OmenSMP6</strong> hoặc mở trực tiếp trang gốc.</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" data-mr-tab="omen">Mở Cấu hình OmenSMP6</button>
+              <a class="btn btn-sm" href="${esc(safeHref('https://modrinth.com/project/' + encodeURIComponent(mrSlug)))}" target="_blank" rel="noopener noreferrer">${IC.ext}<span>Mở trang Modrinth</span></a>
+            </div>
+          </div>`;
+        }
+        const activeTab = document.querySelector('[data-mr-tab].active');
+        if (activeTab && activeTab.getAttribute('data-mr-tab') === 'desc') switchModTab('omen');
+      }
+    };
+
+    const handleOfflineFallback = () => {
+      if (token !== modFetchToken) return;
+      const descPanel = document.getElementById('mrPanelDesc');
+      if (descPanel) {
+        descPanel.innerHTML = `<div class="card mr-fallback-note">
+          <p>Hiện chưa kết nối được tới Modrinth API (mạng yếu hoặc ngoại tuyến). Trang đã tự chuyển sang <strong>Cấu hình OmenSMP6</strong> để bạn đọc hướng dẫn tiếng Việt ngay.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" data-mr-retry="${esc(m.id)}">Thử tải lại Modrinth</button>
+            <a class="btn btn-sm" href="${esc(safeHref('https://modrinth.com/project/' + encodeURIComponent(mrSlug)))}" target="_blank" rel="noopener noreferrer">${IC.ext}<span>Mở trang Modrinth</span></a>
+          </div>
+        </div>`;
+      }
+      const activeTab = document.querySelector('[data-mr-tab].active');
+      if (activeTab && activeTab.getAttribute('data-mr-tab') === 'desc') switchModTab('omen');
+    };
+
+    if (!forceRefresh) {
+      const cached = readModrinthCache(mrSlug);
+      if (cached) {
+        applyData(cached);
+        return;
+      }
+    } else {
+      mrMemCache.delete(mrSlug);
+      try { localStorage.removeItem(STORAGE_MR_PREFIX + mrSlug); } catch (_) {}
+      const descPanel = document.getElementById('mrPanelDesc');
+      if (descPanel) {
+        descPanel.innerHTML = `<div class="card"><div class="mr-skeleton-line" style="width:45%"></div><div class="mr-skeleton-line" style="width:92%"></div><div class="mr-skeleton-line" style="width:78%"></div><p style="margin:8px 0 0;font-size:0.84rem;color:var(--text-muted)">Đang tải lại mô tả từ Modrinth API v2...</p></div>`;
+      }
+    }
+
+    if (typeof fetch !== 'function') { handleOfflineFallback(); return; }
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+    fetch('https://api.modrinth.com/v2/project/' + encodeURIComponent(mrSlug), ctrl ? { signal: ctrl.signal } : undefined)
+      .then(res => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(json => {
+        if (timer) clearTimeout(timer);
+        const saved = writeModrinthCache(mrSlug, json);
+        if (saved) applyData(saved);
+        else handleOfflineFallback();
+      })
+      .catch(() => {
+        if (timer) clearTimeout(timer);
+        handleOfflineFallback();
+      });
+  }
+
   function renderModDetail(id) {
     const idx = window.OMEN_MODS.findIndex(x => x.id === id);
     if (idx < 0) return renderModsIndex();
@@ -10758,21 +11521,31 @@ window.OMEN_CHANGELOG = [
     const prevMod = idx > 0 ? { route: '#/mod/' + window.OMEN_MODS[idx - 1].id, title: window.OMEN_MODS[idx - 1].name } : null;
     const nextMod = idx < window.OMEN_MODS.length - 1 ? { route: '#/mod/' + window.OMEN_MODS[idx + 1].id, title: window.OMEN_MODS[idx + 1].name } : null;
     const media = getModMedia(m.id);
-    const hasCover = media && media.gallery && media.gallery.length > 0;
-    const coverIdx = hasCover ? media.gallery.findIndex(g => g.thumb && !/\.gif(\?|$)/i.test(g.thumb) && !/\.gif(\?|$)/i.test(g.url)) : -1;
-    const cover = coverIdx >= 0 ? media.gallery[coverIdx] : null;
-    const coverHtml = cover
-      ? `<div class="mod-cover">
-          <button type="button" class="mod-cover-btn" data-lb-mod="${esc(m.id)}" data-lb-idx="${coverIdx}" data-lb-title="${esc(m.name)}" aria-label="Phóng to ảnh bìa ${esc(m.name)}">
-            <img src="${esc(cover.thumb)}" alt="${esc(cover.title || ('Ảnh chính thức ' + m.name))}" decoding="async" onerror="this.closest('.mod-cover').style.display='none'">
-            <div class="mod-cover-overlay">
-              <span class="mod-cover-caption">${esc(cover.title || m.name)}</span>
-              <span class="mod-cover-meta">${media.gallery.length} ảnh · Bấm để phóng to</span>
-            </div>
-          </button>
+    const mrSlug = getModrinthSlug(m);
+    const cachedMr = mrSlug ? readModrinthCache(mrSlug) : null;
+    const defaultTab = mrSlug ? 'desc' : 'omen';
+    const gallery = (cachedMr && cachedMr.gallery && cachedMr.gallery.length)
+      ? cachedMr.gallery
+      : getEffectiveGallery(m.id);
+    const saved = isBookmarked('#/mod/' + m.id);
+    const extUrl = mrSlug ? ('https://modrinth.com/project/' + encodeURIComponent(mrSlug)) : m.url;
+    const extLabel = mrSlug ? 'Mở Modrinth' : (m.url && /curseforge/i.test(m.url) ? 'Mở CurseForge' : 'Trang gốc');
+
+    const descInitialHtml = mrSlug
+      ? `<div class="card">
+          <div class="mr-skeleton-line" style="width:42%"></div>
+          <div class="mr-skeleton-line" style="width:94%"></div>
+          <div class="mr-skeleton-line" style="width:86%"></div>
+          <div class="mr-skeleton-line" style="width:68%"></div>
+          <p style="margin:8px 0 0;font-size:0.84rem;color:var(--text-muted)">Đang tải mô tả chính thức từ Modrinth API v2...</p>
         </div>`
-      : '';
-    const extraGalHtml = (hasCover && (media.gallery.length > 1 || !cover)) ? renderGallerySection(m.id, 'Thư viện ảnh chính thức (bấm để phóng to)', m.name) : '';
+      : `<div class="card mr-fallback-note">
+          <p>Mod này phân phối qua CurseForge hoặc trang tổng hợp nên không có bài mô tả riêng trên Modrinth API. Toàn bộ hướng dẫn tiếng Việt và cấu hình OmenSMP6 đã được mở sẵn ở tab <strong>Cấu hình OmenSMP6</strong>.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" data-mr-tab="omen">Xem Cấu hình OmenSMP6</button>
+            ${extUrl ? `<a class="btn btn-sm" href="${esc(safeHref(extUrl))}" target="_blank" rel="noopener noreferrer">${IC.ext}<span>${esc(extLabel)}</span></a>` : ''}
+          </div>
+        </div>`;
 
     return `
       ${renderBreadcrumb([
@@ -10780,56 +11553,87 @@ window.OMEN_CHANGELOG = [
         { label: 'Bách khoa Mod', route: '#/mods' },
         { label: m.name }
       ])}
-      <div class="mod-header-row">
-        ${renderModIcon(m, true)}
-        <div style="min-width:0;flex:1">
-          ${renderPageHeader(
-            m.name, m.summary, '#/mod/' + m.id, 'Bách khoa Mod',
-            `<span class="badge">${esc(catLbl)}</span><span class="badge badge-info">${esc(m.side)}</span>${m.tuned ? '<span class="badge badge-primary">Có cấu hình riêng OmenSMP6</span>' : '<span class="badge badge-safe">Cấu hình gốc chuẩn</span>'}`
-          )}
+
+      <header class="mr-header">
+        <div class="mr-header-left">
+          <div id="mrHeaderIcon">${renderModIcon(m, true)}</div>
+          <div class="mr-head-info">
+            <h1>${esc(m.name)}</h1>
+            <p class="mr-lead">${esc(m.summary)}</p>
+            <div class="mr-stats" id="mrHeaderStats">
+              ${renderModrinthStatsHtml(m, catLbl, cachedMr)}
+            </div>
+          </div>
         </div>
-      </div>
-
-      ${coverHtml}
-
-      <div class="table-wrap">
-        <table>
-          <tbody>
-            <tr><th style="width:210px">Tên tệp / Phiên bản xác thực</th><td><code>${esc(m.file)}</code></td></tr>
-            <tr><th>Phía cài đặt</th><td><strong>${esc(m.side)}</strong> (${m.sourceType === 'mrpack' ? 'Có sẵn trong OmenSMP6.mrpack' : 'Cài phía máy chủ — người chơi không cần tải thêm'})</td></tr>
-            <tr><th>Phím điều khiển liên quan</th><td><code>${esc(m.keys)}</code></td></tr>
-            <tr><th>Trang dự án chính thức</th><td>${m.url ? `<a href="${esc(safeHref(m.url))}" target="_blank" rel="noopener noreferrer">${esc(m.url)} ${IC.ext}</a>` : 'Đóng gói trực tiếp trong OmenSMP6.mrpack'}</td></tr>
-            ${media ? `<tr><th>Giấy phép / Nguồn ảnh</th><td><code>${esc(media.license)}</code> · Modrinth API v2</td></tr>` : ''}
-          </tbody>
-        </table>
-      </div>
-
-      <div class="grid-2" style="margin-top:16px">
-        <div class="card">
-          <span class="badge" style="margin-bottom:8px">Hành vi chính thức của Mod</span>
-          <h3>Cơ chế gốc</h3>
-          <p style="margin-top:8px">${esc(m.official)}</p>
+        <div class="mr-header-actions">
+          <button type="button" class="btn btn-sm ${saved ? 'btn-safe' : ''}" data-bookmark="${esc('#/mod/' + m.id)}" data-btitle="${esc(m.name)}" data-bsec="Bách khoa Mod" aria-pressed="${saved}">
+            ${IC.bookmark}<span>${saved ? 'Đã lưu' : 'Lưu bài'}</span>
+          </button>
+          ${extUrl ? `<a class="btn btn-primary btn-sm" href="${esc(safeHref(extUrl))}" target="_blank" rel="noopener noreferrer">${IC.ext}<span>${esc(extLabel)}</span></a>` : ''}
         </div>
-        <div class="card card-elevated" style="border-color:${m.tuned ? 'var(--border-accent)' : 'var(--border-subtle)'}">
-          <span class="badge ${m.tuned ? 'badge-primary' : 'badge-safe'}" style="margin-bottom:8px">Cấu hình riêng tại OmenSMP6</span>
-          <h3>Tinh chỉnh &amp; Quy tắc máy chủ</h3>
-          <p style="margin-top:8px">${esc(m.omen)}</p>
-        </div>
-      </div>
+      </header>
 
-      <div class="card" style="margin-top:16px">
-        <h3 style="margin-bottom:8px">Cách người chơi sử dụng thực tế</h3>
-        <p>${esc(m.how)}</p>
-        <h3 style="margin:14px 0 8px">Tương tác với các mod khác</h3>
-        <p>${esc(m.interact)}</p>
-        <div class="callout callout-safe" style="margin:14px 0 0">
-          <div class="callout-title">Mẹo thực chiến cho Tân thủ</div>
-          <p>${esc(m.tips)}</p>
-        </div>
-      </div>
+      <div class="mr-layout">
+        <div class="mr-main">
+          <div class="mr-tabs" role="tablist" aria-label="Chuyển mục thông tin mod">
+            <button type="button" class="mr-tab ${defaultTab === 'desc' ? 'active' : ''}" role="tab" aria-selected="${defaultTab === 'desc'}" aria-controls="mrPanelDesc" data-mr-tab="desc">Mô tả (Modrinth)</button>
+            <button type="button" class="mr-tab ${defaultTab === 'omen' ? 'active' : ''}" role="tab" aria-selected="${defaultTab === 'omen'}" aria-controls="mrPanelOmen" data-mr-tab="omen">Cấu hình OmenSMP6</button>
+            <button type="button" class="mr-tab ${defaultTab === 'gallery' ? 'active' : ''}" role="tab" aria-selected="${defaultTab === 'gallery'}" aria-controls="mrPanelGallery" data-mr-tab="gallery">Thư viện ảnh <span class="mr-tab-count" id="mrGalleryCount">${gallery.length}</span></button>
+          </div>
 
-      ${renderDeepGuide(m.id)}
-      ${extraGalHtml}
+          <div class="mr-panel" id="mrPanelDesc" role="tabpanel" ${defaultTab !== 'desc' ? 'hidden' : ''}>
+            ${descInitialHtml}
+          </div>
+
+          <div class="mr-panel" id="mrPanelOmen" role="tabpanel" ${defaultTab !== 'omen' ? 'hidden' : ''}>
+            <div class="table-wrap" style="margin-top:0">
+              <table>
+                <tbody>
+                  <tr><th style="width:210px">Tên tệp / Phiên bản xác thực</th><td><code>${esc(m.file)}</code></td></tr>
+                  <tr><th>Phía cài đặt</th><td><strong>${esc(m.side)}</strong> (${m.sourceType === 'mrpack' ? 'Có sẵn trong QuangSiuBel.mrpack' : 'Cài phía máy chủ — người chơi không cần tải thêm'})</td></tr>
+                  <tr><th>Phím điều khiển liên quan</th><td><code>${esc(m.keys)}</code></td></tr>
+                  <tr><th>Trang dự án chính thức</th><td>${m.url ? `<a href="${esc(safeHref(m.url))}" target="_blank" rel="noopener noreferrer">${esc(m.url)} ${IC.ext}</a>` : 'Đóng gói trực tiếp trong QuangSiuBel.mrpack'}</td></tr>
+                  ${media ? `<tr><th>Giấy phép / Nguồn ảnh</th><td><code>${esc(media.license)}</code> · Modrinth API v2</td></tr>` : ''}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid-2" style="margin-top:16px">
+              <div class="card">
+                <span class="badge" style="margin-bottom:8px">Hành vi chính thức của Mod</span>
+                <h3>Cơ chế gốc</h3>
+                <p style="margin-top:8px">${esc(m.official)}</p>
+              </div>
+              <div class="card card-elevated" style="border-color:${m.tuned ? 'var(--border-accent)' : 'var(--border-subtle)'}">
+                <span class="badge ${m.tuned ? 'badge-primary' : 'badge-safe'}" style="margin-bottom:8px">Cấu hình riêng tại OmenSMP6</span>
+                <h3>Tinh chỉnh &amp; Quy tắc máy chủ</h3>
+                <p style="margin-top:8px">${esc(m.omen)}</p>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:16px">
+              <h3 style="margin-bottom:8px">Cách người chơi sử dụng thực tế</h3>
+              <p>${esc(m.how)}</p>
+              <h3 style="margin:14px 0 8px">Tương tác với các mod khác</h3>
+              <p>${esc(m.interact)}</p>
+              <div class="callout callout-safe" style="margin:14px 0 0">
+                <div class="callout-title">Mẹo thực chiến cho Tân thủ</div>
+                <p>${esc(m.tips)}</p>
+              </div>
+            </div>
+
+            ${renderDeepGuide(m.id)}
+          </div>
+
+          <div class="mr-panel" id="mrPanelGallery" role="tabpanel" ${defaultTab !== 'gallery' ? 'hidden' : ''}>
+            ${renderModGalleryPanel(m, gallery, (cachedMr && cachedMr.icon_url) || (media && media.icon) || '', (cachedMr && cachedMr.license && (cachedMr.license.name || cachedMr.license.id)) || (media && media.license) || 'Modrinth')}
+          </div>
+        </div>
+
+        <aside class="mr-aside" id="mrSidebar" aria-label="Thông tin kỹ thuật và liên kết mod">
+          ${renderModrinthSidebarHtml(m, media, cachedMr)}
+        </aside>
+      </div>
 
       <div class="btn-row" style="margin-top:18px">
         <button type="button" class="btn" data-nav="#/mods">← Quay lại danh sách ${window.OMEN_MODS.length} Mod</button>
@@ -11365,7 +12169,7 @@ window.OMEN_CHANGELOG = [
     });
   }
 
-  function buildTOC() {
+  function buildTOC(path) {
     if (tocObserver) {
       tocObserver.disconnect();
       tocObserver = null;
@@ -11374,6 +12178,11 @@ window.OMEN_CHANGELOG = [
     const toc = document.getElementById('tocPanel');
     const body = document.getElementById('articleBody');
     if (!grid || !toc || !body) return;
+    if (path && path.startsWith('#/mod/')) {
+      grid.classList.add('no-toc');
+      toc.style.display = 'none';
+      return;
+    }
     const headings = Array.from(body.querySelectorAll('h2[id], h3[id]'));
     if (headings.length < 2) {
       grid.classList.add('no-toc');
@@ -11501,12 +12310,13 @@ window.OMEN_CHANGELOG = [
   }
 
   function openLightbox(modId, idx, title) {
+    const items = getEffectiveGallery(modId);
+    if (!items.length) return;
     const med = getModMedia(modId);
-    if (!med || !med.gallery || !med.gallery.length) return;
-    lightboxState.items = med.gallery;
-    lightboxState.idx = Math.max(0, Math.min(idx, med.gallery.length - 1));
+    lightboxState.items = items;
+    lightboxState.idx = Math.max(0, Math.min(idx, items.length - 1));
     lightboxState.title = title || modId;
-    lightboxState.attr = `Nguồn: Modrinth · Giấy phép: ${med.license}`;
+    lightboxState.attr = `Nguồn: Modrinth · Giấy phép: ${(med && med.license) || 'Theo trang dự án'}`;
     lightboxState.opener = document.activeElement;
     syncLightboxView();
     const modal = document.getElementById('lightboxModal');
@@ -11568,6 +12378,7 @@ window.OMEN_CHANGELOG = [
     const body = document.getElementById('articleBody');
     if (!body) return;
 
+    modFetchToken++;
     let html = '';
     if (path === '#/start') html = renderStartHere();
     else if (path === '#/survival') html = renderSurvivalIndex();
@@ -11605,10 +12416,11 @@ window.OMEN_CHANGELOG = [
       : 'OmenSMP6 Wiki — Sổ tay Sinh tồn & Bách khoa Modpack';
 
     renderSidebar(path);
-    buildTOC();
+    buildTOC(path);
     wirePageEvents();
     wireStorytelling();
     wireHeroDepth();
+    if (path.startsWith('#/mod/')) hydrateModDetail(path.slice('#/mod/'.length));
 
     if (params.get('id')) {
       const target = document.getElementById(params.get('id'));
@@ -11779,6 +12591,10 @@ window.OMEN_CHANGELOG = [
       navigate(hitBtn.getAttribute('data-hit-route'));
       return;
     }
+    const mrTabBtn = e.target.closest('[data-mr-tab]');
+    if (mrTabBtn) { switchModTab(mrTabBtn.getAttribute('data-mr-tab')); return; }
+    const mrRetryBtn = e.target.closest('[data-mr-retry]');
+    if (mrRetryBtn) { hydrateModDetail(mrRetryBtn.getAttribute('data-mr-retry'), true); return; }
     const sugBtn = e.target.closest('[data-suggest]');
     if (sugBtn) {
       const inp = document.getElementById('globalSearchInput');
