@@ -3411,7 +3411,7 @@ html.reduced-motion .status-dot::before {
             <div class="sf-links sf-links-col">
               <a href="https://discord.gg/brUYrzf7E" target="_blank" rel="noopener noreferrer">Discord OmenSMP6 (#mc-chat)</a>
               <span class="sf-meta">Giai đoạn 1: Nether tạm khóa (allow-nether=false)</span>
-              <span class="sf-meta">Hạ tầng: AMD EPYC 9J14 · 500% vCPU · 8→10 GB RAM</span>
+              <span class="sf-meta">Hạ tầng: AMD Ryzen 9 7950X · 250% vCPU · 8 GB RAM</span>
             </div>
           </div>
         </div>
@@ -3518,8 +3518,8 @@ window.WIKI_CONFIG = Object.freeze({
     "clientAndServer": 106,
     "clientOnly": 17,
     "optional": 1,
-    "serverOnlyGroups": 15,
-    "wikiTotal": 139
+    "serverOnlyGroups": 17,
+    "wikiTotal": 141
   },
   "nutritionz": {
     "maxNutrition": 100,
@@ -3562,7 +3562,18 @@ window.WIKI_CONFIG = Object.freeze({
     "firstAidCompat": true,
     "unloadEnabled": false,
     "suppressorsHideDeathMessages": true,
-    "endermenEvadeBullets": true
+    "endermenEvadeBullets": true,
+    "damageMultiplier": 1.35,
+    "playerDamageMultiplier": 0.55,
+    "explosionDamageMultiplier": 1.15,
+    "playerExplosionDamageMultiplier": 0.55,
+    "headshotMultiplier": 1.3,
+    "playerHeadshotMultiplier": 1.0,
+    "armorIgnoreMultiplier": 1.25,
+    "rpmMultiplier": 1.1,
+    "speedMultiplier": 1.15,
+    "aimTimeMultiplier": 0.85,
+    "recoilMultiplier": 0.9
   },
   "undeadnights": {
     "gracePeriodDays": 5,
@@ -3608,8 +3619,8 @@ window.OMEN_ONBOARDING = {
     netherLocked: true,
     netherRule: 'Cổng Nether đang tạm khóa ở Giai đoạn 1 (allow-nether=false) để ngăn speedrun lên Netherite quá sớm. Cả nhóm sinh tồn Overworld, cày LevelZ, chế súng TaCZ, thủ Horde Night và chinh phục Twilight Forest trước khi mở sự kiện Nether ở Giai đoạn 2.',
     hardware: [
-      { label: 'Vi xử lý (CPU)', val: '500% vCPU · AMD EPYC 9J14', note: 'Kiến trúc EPYC Genoa hiệu năng cao, giữ 20 TPS khi Horde Night & Boss spawn đông.' },
-      { label: 'Bộ nhớ (RAM)', val: '8 GB (→ 10 GB)', note: 'Đủ kéo toàn bộ mod server + Twilight Forest, BetterNether, BetterEnd.' },
+      { label: 'Vi xử lý (CPU)', val: '250% vCPU · AMD Ryzen 9 7950X', note: 'Kiến trúc Zen 4 xung đơn nhân cao, tối ưu cực tốt cho vòng tick Minecraft Fabric 1.21.1 khi Horde Night & Boss spawn đông.' },
+      { label: 'Bộ nhớ (RAM)', val: '8 GB RAM', note: 'Đủ kéo toàn bộ mod server + Twilight Forest, BetterNether, BetterEnd (Heap -Xmx6553M tối ưu GC).' },
       { label: 'Lưu trữ (Disk)', val: '30 GB NVMe SSD', note: 'Tốc độ đọc/ghi chunk cao cho công trình lớn (YUNG’s, Dungeons Arise).' },
       { label: 'Lõi tối ưu', val: 'Fabric 1.21.1 · Java 21', note: 'Lithium, C2ME đa luồng chunk, FerriteCore, VMP, ServerCore, Structure Layout Optimizer.' },
       { label: 'Bản đồ (World)', val: 'ChunkSmith + Pre-gen', note: 'Sinh sẵn chunk quanh Spawn giảm giật khi cả nhóm tỏa ra khám phá.' },
@@ -4115,10 +4126,14 @@ window.OMEN_COMBAT = {
     title: 'Hệ thống Chiến đấu & Vũ khí Chiến thuật (TaCZ + Better Combat)',
     lead: 'OmenSMP6 kết hợp súng 3D hiện đại (TaCZ Refabricated + TaCZ Tweaks), cận chiến hoạt ảnh mượt (Better Combat), lăn né có khung bất tử (Combat Roll) và cơ chế chấn thương 8 bộ phận (First Aid).',
     balanceSummary: [
-      ['Sát thương súng PvE (Quái / Boss)', '0.70×', 'tacztweaks.json → balancing.damage.multiplier'],
-      ['Sát thương súng PvP (Người chơi)', '0.45×', 'tacztweaks.json → balancing.playerDamage.multiplier'],
-      ['Sát thương nổ PvE (RPG / Lựu đạn)', '0.75×', 'tacztweaks.json → balancing.explosionDamage.multiplier'],
-      ['Sát thương nổ PvP', '0.50×', 'tacztweaks.json → balancing.playerExplosionDamage.multiplier'],
+      ['Sát thương súng PvE (Quái / Boss)', `${window.WIKI_CONFIG.tacztweaks.damageMultiplier.toFixed(2)}× (Đã buff)`, 'tacztweaks.json → balancing.damage.multiplier (SMG/P90 hạ zombie trong 2–3 viên)'],
+      ['Sát thương súng PvP (Người chơi)', `${window.WIKI_CONFIG.tacztweaks.playerDamageMultiplier.toFixed(2)}×`, 'tacztweaks.json → balancing.playerDamage.multiplier'],
+      ['Sát thương nổ PvE (RPG / Lựu đạn)', `${window.WIKI_CONFIG.tacztweaks.explosionDamageMultiplier.toFixed(2)}×`, 'tacztweaks.json → balancing.explosionDamage.multiplier'],
+      ['Sát thương nổ PvP', `${window.WIKI_CONFIG.tacztweaks.playerExplosionDamageMultiplier.toFixed(2)}×`, 'tacztweaks.json → balancing.playerExplosionDamage.multiplier'],
+      ['Sát thương Headshot (PvE / PvP)', `${window.WIKI_CONFIG.tacztweaks.headshotMultiplier.toFixed(2)}× / ${window.WIKI_CONFIG.tacztweaks.playerHeadshotMultiplier.toFixed(1)}×`, 'tacztweaks.json → headshot & playerHeadshot'],
+      ['Xuyên giáp (Armor Ignore)', `${window.WIKI_CONFIG.tacztweaks.armorIgnoreMultiplier.toFixed(2)}× (+25%)`, 'tacztweaks.json → balancing.armorIgnore.multiplier'],
+      ['Tốc độ bắn (RPM) & Vận tốc đạn', `RPM ${window.WIKI_CONFIG.tacztweaks.rpmMultiplier.toFixed(2)}× · Speed ${window.WIKI_CONFIG.tacztweaks.speedMultiplier.toFixed(2)}×`, 'tacztweaks.json → rpm & speed (+ GlobalBulletSpeedModifier 1.25)'],
+      ['Thời gian ngắm (ADS) & Độ giật', `ADS ${window.WIKI_CONFIG.tacztweaks.aimTimeMultiplier.toFixed(2)}× · Giật ${window.WIKI_CONFIG.tacztweaks.recoilMultiplier.toFixed(2)}×`, 'tacztweaks.json → aimTime, verticalRecoil & horizontalRecoil'],
       ['Phá block & Gây cháy do đạn nổ', 'TẮT (false)', 'tacz-common.toml → không phá căn cứ/địa hình'],
       ['Bắn trúng đồng đội (FTB Teams)', 'MIỄN (true)', 'IgnoreTeamFriendlyFire = true'],
       ['Phạm vi âm thanh súng (Thường / Giảm thanh)', '64 / 16 block', 'Ảnh hưởng trực tiếp tới Zombie Awareness!'],
@@ -4137,7 +4152,7 @@ window.OMEN_COMBAT = {
         { name: 'Tiểu liên (SMG) & Shotgun', role: 'SMG xả đạn nhanh dọn bầy zombie áp sát; Shotgun (M870, DB) sát thương cực đại ở cự ly gần, đẩy lùi Elite Zombie tốt.' },
         { name: 'Súng trường tấn công (Assault Rifles)', role: 'Xương sống của OmenSMP6 (AK, M4, SCAR...): linh hoạt mọi cự ly, dễ gắn ống ngắm + giảm thanh, hiệu quả cao khi thủ Horde Night.' },
         { name: 'Súng bắn tỉa (Sniper / DMR)', role: 'Tầm bắn xa, xuyên giáp cao — lựa chọn số 1 để tỉa Demolition Zombie từ xa, diệt Night Lich và các Boss trên cao.' },
-        { name: 'Súng máy (MG) & Vũ khí nặng (RPG)', role: 'Chuyên trị Boss nhiều máu (BOMD 450–500 HP) và đợt Horde lớn. Lưu ý: RPG trên OmenSMP6 đã tắt phá block/cháy và giảm sát thương nổ PvP còn 0.5x.' }
+        { name: 'Súng máy (MG) & Vũ khí nặng (RPG)', role: 'Chuyên trị Boss nhiều máu (BOMD 450–500 HP) và đợt Horde lớn. Lưu ý: RPG trên OmenSMP6 đã buff nổ PvE lên 1.15×, tắt phá block/cháy và giữ sát thương nổ PvP ở 0.55×.' }
       ],
       steps: [
         'Mở EMI (bên phải túi đồ), gõ "@tacz" → tìm công thức Gunsmith Table (Bàn chế tạo súng) và đặt tại căn cứ.',
@@ -4244,7 +4259,7 @@ window.OMEN_PROGRESSION = {
       goals: [
         'Khám phá hệ thống công trình lớn trên server: YUNG’s Series, When Dungeons Arise, Dungeons & Taverns, Moog’s (MVS), Repurposed Structures, Structory, Philips Ruins và The Graveyard. Mọi rương đều có loot riêng cho từng người nhờ Lootr.',
         'Săn Mimic trong hang/hầm để kiếm trang bị Artifacts (gắn vào ô Trinkets trong túi đồ) và nhận nhiệm vụ tại bảng Bountiful ở làng để kiếm xu Numismatic Overhaul.',
-        'Dùng Enchanting Infuser (đã cân bằng: không cho enchant thẳng sách/đồ đe, giới hạn 45 level) kết hợp Easy Anvils và Grind Enchantments để ép bộ giáp/vũ khí chuẩn.',
+        'Dùng Enchanting Infuser (đã cân bằng: không cho enchant thẳng sách/đồ đe, giới hạn 45 level) kết hợp hệ thống phù phép mới từ Neo Enchant+ (server-side), Easy Anvils và Grind Enchantments để ép bộ giáp/vũ khí chuẩn.',
         'Làm trang trại ngầm ở độ cao Y < 48 hoặc lợp Greenhouse Glass để duy trì nông nghiệp xuyên Mùa Đông Serene Seasons.',
         'Mở cổng Twilight Forest (hồ nước 2×2 viền hoa + ném 1 Kim cương) để chinh phục chuỗi 6 tầng Boss, cày đồ và chờ sự kiện mở Nether ở Giai đoạn 2.',
         'Săn 2 Boss BOMD trên Overworld: Void Blossom (hang sâu, dùng Void Lily dò) và Night Lich (tháp đá vùng lạnh, dùng Soul Star dò).'
@@ -4646,6 +4661,23 @@ window.OMEN_TROUBLESHOOT = [
       'Trong Prism Launcher / Modrinth App: vào Settings → Java → Auto-detect và chọn đúng bản Java 21 (64-bit).'
     ],
     verification: 'Bấm Test Java báo thành công (version 21.x) và khởi chạy OmenSMP6 mượt mà.'
+  },
+  {
+    id: 'ts-tf-sign-crash',
+    category: 'gameplay',
+    tags: ['Twilight Forest', 'Biển hiệu', 'Sign', 'Crash client', 'SignRenderer'],
+    symptom: 'Bị văng game (crash client, server không sập) khi đi gần một tọa độ nhất định hoặc khi đặt biển hiệu gỗ Twilight Forest.',
+    cause: 'Lỗi render SignRenderer (NullPointerException ở class_4730) của Twilight Forest 1.21.1 Fabric khi hiển thị biển gỗ Twilight (twilight_wall_sign / hanging sign).',
+    diagnostic: [
+      'Kiểm tra log crash phía client xem có dòng "SignRenderer" hoặc "twilightforest:twilight_wall_sign" không.',
+      'Nhớ lại tọa độ nơi bạn hoặc thành viên khác vừa đi tới trước lúc văng.'
+    ],
+    solution: [
+      'OmenSMP6 đã cài datapack phía Server (OmenSMP6_Fix_TF_Signs_1.21.1.zip) vô hiệu hóa toàn bộ 16 công thức biển hiệu gỗ Twilight Forest (8 loại gỗ × biển thường & biển treo) và tự đổi đầu ra sang biển gỗ Sồi vanilla (Oak Sign / Oak Hanging Sign).',
+      'Tuyệt đối KHÔNG đặt các biển gỗ Twilight cũ còn sót lại trong rương/túi đồ — hãy hủy qua /trashcan hoặc đổi sang biển vanilla.',
+      'Nếu đi vào khu vực cũ có biển Twilight đặt từ trước bị văng game, nhắn ngay tọa độ cho Admin trên Discord để xóa block đó bằng lệnh server.'
+    ],
+    verification: 'Chế tạo biển từ gỗ Twilight tự ra biển gỗ Sồi an toàn và không còn crash khi đi qua khu vực đã dọn.'
   }
 ];
 
@@ -6569,7 +6601,7 @@ window.OMEN_MODS = [
     "tuned": true,
     "summary": "Bổ sung tinh chỉnh vận hành và cân bằng sát thương súng TaCZ cho môi trường SMP dài hạn.",
     "official": "Cho phép vừa chạy vừa bắn/nạp đạn, tương thích First Aid, kiểm soát hệ số sát thương PvE/PvP và nổ.",
-    "omen": "Damage PvE = 0.70x · PvP = 0.45x · Explosion PvE = 0.75x · Explosion PvP = 0.50x · TẮT phím Unload (unload.enabled = false) · infiniteAmmoDisablesConsumption = true · endermenEvadeBullets = true.",
+    "omen": "Đã buff cân bằng mạnh: Damage PvE = 1.35× · PvP = 0.55× · Explosion PvE = 1.15× · PvP = 0.55× · Headshot PvE = 1.30× (PvP 1.0×) · ArmorIgnore = 1.25× · RPM = 1.10× · Speed = 1.15× · AimTime = 0.85× · Recoil = 0.90× · TẮT phím Unload (unload.enabled = false) · infiniteAmmoDisablesConsumption = true · endermenEvadeBullets = true.",
     "how": "Tự động áp dụng toàn server; bạn có thể vừa chạy vừa nạp đạn mượt mà và không bao giờ dính lỗi No ammo to unload.",
     "keys": "Đã tắt phím Unload khỏi R để tránh xung đột nạp đạn",
     "interact": "Cân bằng trực tiếp TaCZ với Bosses of Mass Destruction (450–500 HP) và First Aid.",
@@ -6674,14 +6706,14 @@ window.OMEN_MODS = [
     "version": "1.21.1-4.8.796",
     "cat": "boss",
     "side": "Client + Server",
-    "tuned": false,
+    "tuned": true,
     "summary": "Chiều không gian Rừng Chạng Vạng với chuỗi tiến trình 6 tầng Boss, mê cung, lâu đài và kho báu khổng lồ.",
     "official": "Mở cổng bằng hồ nước 2×2 viền hoa + ném 1 Kim cương. Tiến trình bắt buộc theo thứ tự: Naga → Lich → Minoshroom → Hydra → Knight Phantom/Ur-Ghast → Alpha Yeti/Snow Queen.",
-    "omen": "Điểm đến khám phá & cày trang bị trọng tâm của Giai đoạn 1 trong lúc cổng Nether đang tạm khóa.",
+    "omen": "Điểm đến trọng tâm Giai đoạn 1. Server đã cài datapack xóa/chuyển toàn bộ 16 công thức biển hiệu gỗ Twilight Forest (thường & treo) sang biển gỗ Sồi vanilla để chặn triệt để crash client SignRenderer, đồng thời vá porting_lib_entity 3.1.0+1.21.1 chống lỗi sập/văng server.",
     "how": "Chế Magic Map ngay sau khi vào cổng để định vị các tầng Boss và đánh đúng thứ tự.",
     "keys": "Không có phím riêng",
     "interact": "Lông Alpha Yeti dùng chế giáp giữ ấm cực tốt cho Mùa Đông Tough As Nails; mọi rương có Lootr.",
-    "tips": "Hạ xong Minoshroom nhớ ăn súp Meef Stroganoff mới mở khóa được vùng Hydra!",
+    "tips": "Hạ xong Minoshroom nhớ ăn súp Meef Stroganoff mới mở khóa được vùng Hydra! Tuyệt đối không đặt biển hiệu gỗ Twilight cũ còn sót lại trong rương — dùng biển gỗ vanilla.",
     "url": "https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest",
     "sourceType": "mrpack"
   },
@@ -7107,7 +7139,7 @@ window.OMEN_MODS = [
     "cat": "perf",
     "side": "Chỉ Server",
     "tuned": true,
-    "summary": "Bộ 6 lõi tối ưu & kiểm soát thế giới chuyên sâu phía Server trên CPU AMD EPYC 9J14.",
+    "summary": "Bộ 6 lõi tối ưu & kiểm soát thế giới chuyên sâu phía Server trên CPU AMD Ryzen 9 7950X.",
     "official": `Xử lý sinh chunk đa luồng (C2ME), giảm lag gói tin/entity (VMP), tự động cân TPS & giới hạn farm (ServerCore), điều phối mật độ công trình (Sparse Structures spreadFactor = ${window.WIKI_CONFIG.sparseStructures.spreadFactor} + Structure Layout Optimizer) và quản lý chunk (ChunkSmith).`,
     "omen": "ServerCore v2 bật dynamic (target 42ms, nới sàn min 4/4/50/6), TẮT lobotomize-villagers, breeding-cap (32), nới rộng activation-range (miễn trừ Weeping Angel, Cave Dweller & 3 boss AdventureZ); ChunkSmith đã tối ưu bán kính pre-gen để giữ server ổn định.",
     "how": "Chạy hoàn toàn tự động phía Server giúp giữ ổn định 20 TPS cho toàn bộ thành viên.",
@@ -7169,6 +7201,42 @@ window.OMEN_MODS = [
     "interact": "Kết hợp cực mạnh với First Aid (hồi máu toàn thân khi nghỉ), Sanity Renewed (+0.1 Sanity/s) và Tough As Nails (chống lạnh Mùa Đông).",
     "tips": "Luôn mang sẵn 1 Campfire + bật lửa trong Balo — vừa dựng trạm hồi máu/Sanity giữa dungeon vừa dùng để đun nước sạch.",
     "url": "https://modrinth.com/mod/healing-campfire",
+    "sourceType": "server-only"
+  },
+  {
+    "id": "neoenchant",
+    "name": "Neo Enchant+ (Server-side)",
+    "file": "Server-side (Không cần cài thêm ở Client)",
+    "version": "5.14.0 · 1.21.1 Server",
+    "cat": "rpg",
+    "side": "Chỉ Server",
+    "tuned": false,
+    "summary": "Bổ sung bộ phù phép (Enchantments) hoàn toàn mới theo chuẩn data-driven 1.21.1 cho vũ khí, công cụ và giáp mà người chơi không cần cài thêm mod ở Client.",
+    "official": "Mở rộng chiều sâu nâng cấp trang bị cuối game qua Bàn Phù Phép, rương kho báu và giao dịch dân làng.",
+    "omen": "Cài bổ sung trực tiếp phía Server để tăng độ đa dạng build trang bị ở Giai đoạn 1–3 mà vẫn giữ nguyên gói client 124 mod.",
+    "how": "Kiếm sách phù phép từ rương dungeon (Lootr), trade Thủ thư (Librarian), Bàn Phù Phép / Enchanting Infuser và ép bằng Đe (Easy Anvils).",
+    "keys": "Không yêu cầu phím Client",
+    "interact": "Kết hợp trực tiếp với Enchanting Infuser, Easy Anvils, Grind Enchantments và Lootr.",
+    "tips": "Kiểm tra rương dungeon và dân làng Thủ thư thường xuyên để săn các dòng phù phép hiếm của Neo Enchant+.",
+    "url": "https://modrinth.com/mod/neoenchant",
+    "sourceType": "server-only"
+  },
+  {
+    "id": "ftb-essentials",
+    "name": "FTB Essentials (Server-side)",
+    "file": "Server-side (Không cần cài thêm ở Client)",
+    "version": "2101.1.10 · 1.21.1 Server",
+    "cat": "smp",
+    "side": "Chỉ Server",
+    "tuned": true,
+    "summary": "Cung cấp bộ lệnh tiện ích sinh tồn SMP như /tpa, /back, /home, /spawn, /rtp và /trashcan chạy hoàn toàn phía Server.",
+    "official": "Giúp thành viên di chuyển, hội quân với bạn bè và xử lý rác gọn gàng mà không cần plugin Bukkit/Spigot.",
+    "omen": "Đã tinh chỉnh cân bằng chống combat-log (ftbessentials.snbt): /tpa (cd 10s, warmup 0s), /back (cd 30s, tối đa 10 lịch sử, dùng được cả sau khi chết), /home (tối đa 2 nhà, cd 30s, đứng yên 3s), /spawn & /warp (cd 30s, đứng yên 3s), /rtp (chỉ Overworld, 500–4000 block, cd 15 phút, đứng yên 5s). ĐÃ TẮT /anvil, /crafting, /enderchest, /smithing, /stonecutter và /near (tránh radar PvP).",
+    "how": "Gõ trực tiếp trong khung chat: /tpa <tên>, /tpaccept, /back, /sethome <tên>, /home <tên>, /spawn, /rtp, /trashcan, /hat, /nick, /kickme.",
+    "keys": "Không yêu cầu phím Client",
+    "interact": "Hoạt động song song cùng Waystones, FTB Teams và Universal Graves.",
+    "tips": "Dùng /back ngay sau khi chết để quay lại nhặt bia mộ Universal Graves nhanh hơn (nếu khu vực an toàn).",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/ftb-essentials-fabric",
     "sourceType": "server-only"
   }
 ];
@@ -9119,6 +9187,40 @@ window.OMEN_MOD_MEDIA = {
     "license": "MIT",
     "slug": "servercore",
     "gallery": []
+  },
+  "healing-campfire": {
+    "icon": "https://cdn.modrinth.com/data/kOuPUitF/b85e2aa910202cffc6a5b9569dbd578480decad8_96.webp",
+    "license": "LicenseRef-All-Rights-Reserved",
+    "slug": "healing-campfire",
+    "gallery": []
+  },
+  "neoenchant": {
+    "icon": "https://cdn.modrinth.com/data/BynmO8IO/8c71137f9fe4e5d4571e77c5888cc1e1724a84d0_96.webp",
+    "license": "LicenseRef-Voxel",
+    "slug": "neoenchant",
+    "gallery": [
+      {
+        "url": "https://cdn.modrinth.com/data/BynmO8IO/images/1c212f28759c725c40f4d51b9ab30e58c57abce0_350.webp",
+        "thumb": "https://cdn.modrinth.com/data/BynmO8IO/images/1c212f28759c725c40f4d51b9ab30e58c57abce0_350.webp",
+        "title": "Neo Enchant+ Showcase 1",
+        "desc": "Data-driven enchantments for Minecraft 1.21.1",
+        "featured": true
+      },
+      {
+        "url": "https://cdn.modrinth.com/data/BynmO8IO/images/45ec748a8383ce1972aae804d98b55b004916afb_350.webp",
+        "thumb": "https://cdn.modrinth.com/data/BynmO8IO/images/45ec748a8383ce1972aae804d98b55b004916afb_350.webp",
+        "title": "Neo Enchant+ Showcase 2",
+        "desc": "Custom enchantment mechanics",
+        "featured": false
+      },
+      {
+        "url": "https://cdn.modrinth.com/data/BynmO8IO/images/f0e4c15b96e17754dffaaa4a5888_350.webp",
+        "thumb": "https://cdn.modrinth.com/data/BynmO8IO/images/f0e4c15b96e17754dffaaa4a5888_350.webp",
+        "title": "Neo Enchant+ Showcase 3",
+        "desc": "Server-side compatible enchantments",
+        "featured": false
+      }
+    ]
   }
 };
 
@@ -9136,8 +9238,10 @@ window.OMEN_DEEP_MODS = {
     ],
     configTitle: 'Thông số xác thực (tacz-server.toml + tacztweaks.json + options.txt)',
     configRows: [
-      ['Sát thương đạn (PvE / PvP)', '0.7× / 0.45×', 'tacztweaks.json — giảm sốc sát thương người vs người'],
-      ['Sát thương nổ RPG/lựu đạn (PvE / PvP)', '0.75× / 0.50×', 'tacztweaks.json — cân bằng vũ khí diện rộng'],
+      ['Sát thương đạn (PvE / PvP)', `${window.WIKI_CONFIG.tacztweaks.damageMultiplier.toFixed(2)}× / ${window.WIKI_CONFIG.tacztweaks.playerDamageMultiplier.toFixed(2)}×`, 'tacztweaks.json — đã buff PvE mạnh (SMG/P90 hạ zombie 2–3 viên), PvP giữ cân bằng'],
+      ['Sát thương nổ RPG/lựu đạn (PvE / PvP)', `${window.WIKI_CONFIG.tacztweaks.explosionDamageMultiplier.toFixed(2)}× / ${window.WIKI_CONFIG.tacztweaks.playerExplosionDamageMultiplier.toFixed(2)}×`, 'tacztweaks.json — buff PvE chống Boss/Horde, an toàn PvP'],
+      ['Headshot & Xuyên giáp (ArmorIgnore)', `Headshot PvE ${window.WIKI_CONFIG.tacztweaks.headshotMultiplier.toFixed(2)}× (PvP ${window.WIKI_CONFIG.tacztweaks.playerHeadshotMultiplier.toFixed(1)}×) · Xuyên giáp ${window.WIKI_CONFIG.tacztweaks.armorIgnoreMultiplier.toFixed(2)}×`, 'tacztweaks.json — bắn quái mặc giáp & Boss hiệu quả hơn rõ rệt'],
+      ['Tốc bắn (RPM), Ngắm (ADS) & Giật (Recoil)', `RPM ${window.WIKI_CONFIG.tacztweaks.rpmMultiplier.toFixed(2)}× · Speed ${window.WIKI_CONFIG.tacztweaks.speedMultiplier.toFixed(2)}× · ADS ${window.WIKI_CONFIG.tacztweaks.aimTimeMultiplier.toFixed(2)}× · Giật ${window.WIKI_CONFIG.tacztweaks.recoilMultiplier.toFixed(2)}×`, 'tacztweaks.json — thao tác súng mượt, ngắm nhanh hơn 15%, giảm giật 10%'],
       ['Unload (tháo đạn phím riêng)', 'unload.enabled = false · phím F7', 'Khắc phục lỗi "No ammo to unload" khi dùng đạn vô hạn'],
       ['Tốc độ đạn & cháy block', 'GlobalBulletSpeedModifier = 1.25 · IgniteBlock = false', 'tacz-common.toml — cân bằng tốc độ đạn, tránh bắn cháy nhà'],
       ['Sidebar Creative pack', 'RenderCreativePackSidebar = false', 'tacz-client.toml — hiển thị đầy đủ súng & đạn trong tab Creative'],
@@ -9271,11 +9375,15 @@ window.OMEN_DEEP_MODS = {
     configRows: [
       ['Các công trình chính đã bật', 'aurora_palace, dark_tower, final_castle, hedge_maze, hydra_lair, knight_stronghold', 'Cùng camp, giant_house, fallen_trunk, hollow_tree'],
       ['Spacing tham chiếu (cristellib)', 'camp 18/14 · fallen_trunk 7/5 · hollow_tree 7/5', 'Tự động tối ưu tránh đè cấu trúc'],
-      ['Khả năng tương thích', 'Rương có Lootr · Giáp Alpha Yeti chống lạnh Tough As Nails', 'Đa phần Boss đánh hiệu quả với súng TaCZ + Better Combat']
+      ['Biển hiệu Twilight Forest (Signs)', 'Đã xóa / đổi sang Oak Sign vanilla (16 công thức)', 'Datapack OmenSMP6_Fix_TF_Signs_1.21.1.zip — chặn crash client SignRenderer'],
+      ['Bản vá ổn định Server', 'porting_lib_entity 3.1.0+1.21.1 (standalone)', 'Vá triệt để lỗi StackOverflowError & kick kết nối của bản 4.8.796'],
+      ['Khả năng tương thích', 'Rương có Lootr · Giáp Alpha Yeti chống lạnh Tough As Nails', 'Đa phần Boss đánh hiệu quả với súng TaCZ (đã buff PvE 1.35×) + Better Combat']
     ],
     examples: [
-      'Bắt buộc tuân thủ chuỗi mở khóa (Naga → Lich → Minoshroom ăn Meef Stroganoff → Hydra / Knight Phantom → Ur-Ghast → Alpha Yeti → Snow Queen). Vào vùng bị khóa sớm sẽ dính debuff môi trường.'
+      'Bắt buộc tuân thủ chuỗi mở khóa (Naga → Lich → Minoshroom ăn Meef Stroganoff → Hydra / Knight Phantom → Ur-Ghast → Alpha Yeti → Snow Queen). Vào vùng bị khóa sớm sẽ dính debuff môi trường.',
+      'Lưu ý quan trọng: toàn bộ biển hiệu (Sign / Hanging Sign) của 8 loại gỗ Twilight Forest đã được xóa công thức và tự chuyển ra biển gỗ Sồi (Oak) để tránh lỗi văng game cho toàn bộ người chơi gần đó.'
     ],
+    troubleshootRef: 'ts-tf-sign-crash',
     relatedRoutes: [
       { tag: 'Boss', title: 'Chuỗi 6 Tầng Boss Twilight Forest', desc: 'Thứ tự chinh phục và mở khóa từng vùng.', route: '#/boss/twilight-progression' },
       { tag: 'Tiến trình', title: 'Lộ trình Giai đoạn 1 → Endgame', desc: 'Vị trí của Twilight trong kế hoạch phát triển SMP.', route: '#/progression' }
@@ -9763,6 +9871,52 @@ window.OMEN_DEEP_MODS = {
       { tag: 'Boss', title: 'Twilight Forest & Cổng', desc: 'Cách mở cổng đúng chuẩn tránh bị nảy kim cương.', route: '#/mod/the-twilight-forest' },
       { tag: 'Cấu hình', title: 'Tham chiếu Cấu hình Server', desc: 'Trọng số worldgen xác thực.', route: '#/config' }
     ]
+  },
+
+  'neoenchant': {
+    role: 'Mở rộng hệ thống phù phép (Enchantments) theo chuẩn data-driven 1.21.1 hoàn toàn phía Server — bổ sung nhiều dòng phép chiến đấu, sinh tồn và khai thác mới mà không yêu cầu người chơi cài thêm file trên Client.',
+    obtain: [
+      'Tìm sách phù phép Neo Enchant+ trong rương dungeon (đều có Lootr riêng từng người), giao dịch dân làng Thủ thư (Librarian) hoặc quay trên Bàn Phù Phép / Enchanting Infuser.',
+      'Ép lên vũ khí, công cụ và giáp thông qua Đe (Easy Anvils) hoặc tách phép bằng Grind Enchantments.'
+    ],
+    configTitle: 'Thông số xác thực (Server-side Mod)',
+    configRows: [
+      ['Phiên bản cài đặt', 'NeoEnchant 5.14.0 (Fabric 1.21.1)', 'Cài phía Server — Client KHÔNG cần tải thêm'],
+      ['Cơ chế hoạt động', 'Data-driven Enchantments (MC 1.21.1)', 'Tự đồng bộ tên & hiệu ứng phù phép từ server'],
+      ['Tương thích trên OmenSMP6', 'Enchanting Infuser · Easy Anvils · Grind Enchantments · Lootr', 'Không xung đột LevelZ hay First Aid']
+    ],
+    examples: [
+      'Mẹo: kết hợp săn rương Twilight Forest / Dungeons Arise với Enchanting Infuser để dễ gom bộ phù phép Neo Enchant+ cho giáp Kim cương trước khi mở Giai đoạn 2.'
+    ],
+    relatedRoutes: [
+      { tag: 'Tiến trình', title: 'Lộ trình Phát triển', desc: 'Thời điểm tối ưu để ép bộ giáp & vũ khí.', route: '#/progression' },
+      { tag: 'Cấu hình', title: 'Tham chiếu Cấu hình Server', desc: 'Danh sách thông số mod xác thực.', route: '#/config' }
+    ]
+  },
+
+  'ftb-essentials': {
+    role: 'Bộ lệnh dịch chuyển & tiện ích cộng đồng chạy hoàn toàn phía Server (/tpa, /back, /home, /spawn, /rtp, /trashcan) đã được cân bằng chặt để giữ đúng tinh thần sinh tồn hardcore.',
+    obtain: [
+      'Không cần vật phẩm hay cài đặt Client — mở khung chat và gõ trực tiếp lệnh sau khi đăng nhập EasyAuth.'
+    ],
+    configTitle: 'Thông số xác thực (config/ftbessentials.snbt)',
+    configRows: [
+      ['/tpa & /tpaccept', 'Cooldown 10s · Warmup 0s', 'Gửi yêu cầu dịch chuyển tới bạn bè'],
+      ['/back (kể cả nơi chết)', 'Cooldown 30s · Warmup 0s · Max 10 lịch sử', 'only_on_death = false (dùng được cả sau TP & sau khi chết)'],
+      ['/sethome & /home', 'Tối đa 2 nhà · Cooldown 30s · Warmup 3s', 'Đứng yên 3 giây chống combat-log'],
+      ['/spawn & /warp', 'Cooldown 30s · Warmup 3s', 'Về Spawn nhanh, đứng yên 3 giây'],
+      ['/playerspawn', 'Cooldown 60s · Warmup 3s', 'Về vị trí giường/điểm hồi sinh cá nhân'],
+      ['/rtp (Dịch chuyển ngẫu nhiên)', 'Chỉ Overworld · 500–4000 block · Cooldown 900s (15p) · Warmup 5s', 'max_tries = 30 để bảo vệ CPU & ổ đĩa server'],
+      ['Tiện ích bật (misc)', '/trashcan · /hat · /nick · /kickme · /leaderboard · /rec', 'Hỗ trợ xóa rác & tự thoát kẹt nhanh'],
+      ['Tiện ích ĐÃ TẮT', '/anvil · /crafting · /enderchest · /smithing · /stonecutter · /near', 'Giữ cân bằng sinh tồn & cấm radar soi người PvP']
+    ],
+    examples: [
+      'Mẹo sinh tồn: đặt 1 /sethome tại căn cứ chính và giữ slot thứ 2 linh hoạt khi đi khám phá; nhớ rằng /home, /spawn và /rtp đều yêu cầu đứng yên 3–5 giây nên không dùng được giữa lúc đang bị đánh!'
+    ],
+    relatedRoutes: [
+      { tag: 'Server', title: 'Bảng Lệnh Người chơi & Luật SMP', desc: 'Sao chép nhanh toàn bộ lệnh /tpa, /back, /home, /rtp.', route: '#/server' },
+      { tag: 'Cấu hình', title: 'Tham chiếu Cấu hình Server', desc: 'Chi tiết thông số ftbessentials.snbt.', route: '#/config' }
+    ]
   }
 };
 
@@ -9785,7 +9939,7 @@ window.OMEN_INVENTORY_SUMMARY = (function (WC) {
   const M = WC.meta;
   const sharedTotal = M.clientAndServer + M.optional;
   return {
-  lastVerified: '2026-12-23',
+  lastVerified: '2026-12-31',
   clientMrpackFiles: M.mrpackTotal,
   serverMrpackFiles: sharedTotal,
   serverZipJars: sharedTotal,
@@ -9794,15 +9948,15 @@ window.OMEN_INVENTORY_SUMMARY = (function (WC) {
   clientOnlyFiles: M.clientOnly,
   serverOnlyGroupedEntries: M.serverOnlyGroups,
   wikiTotalEntries: M.wikiTotal,
-  reconciliationNote: `Gói client OmenSMP6.mrpack chứa chính xác ${M.mrpackTotal} file .jar (${M.clientAndServer} Client + Server bắt buộc, ${M.optional} Optional [Sound Physics Remastered], và ${M.clientOnly} chỉ Client). Wiki hiển thị ${M.wikiTotal} mục vì cộng thêm ${M.serverOnlyGroups} nhóm mod/datapack chỉ cài trên Server. Các config thực tế trên server xác nhận thêm C2ME, VMP, ChunkSmith, SparseStructures, Towns & Towers, Trek, Structure Layout Optimizer, Spark và Healing Campfire.`,
+  reconciliationNote: `Gói client OmenSMP6.mrpack chứa chính xác ${M.mrpackTotal} file .jar (${M.clientAndServer} Client + Server bắt buộc, ${M.optional} Optional [Sound Physics Remastered], và ${M.clientOnly} chỉ Client). Wiki hiển thị ${M.wikiTotal} mục vì cộng thêm ${M.serverOnlyGroups} nhóm mod/datapack chỉ cài trên Server (bao gồm Neo Enchant+, FTB Essentials, Healing Campfire, True Ending, Starter Kit, Spark, Trek, C2ME, VMP, ServerCore, bản vá porting_lib_entity 3.1.0 và datapack xóa biển Twilight Forest).`,
   breakdown: [
     { group: 'Mod Client + Server (dùng chung)', count: sharedTotal - 37, source: 'OmenSMP6.mrpack (required/optional)', note: `${M.clientAndServer} mod bắt buộc hai phía + ${M.optional} mod Optional (Sound Physics Remastered), trừ 37 thư viện nền.` },
     { group: 'Thư viện & Dependency (Client + Server)', count: 37, source: 'OmenSMP6.mrpack', note: 'Fabric API, Kotlin, GeckoLib, Architectury, Cloth Config, owo-lib, YACL, Cardinal Components...' },
     { group: 'Mod chỉ cài trên Client', count: M.clientOnly, source: 'OmenSMP6.mrpack (server=unsupported)', note: 'Sodium, Sodium Extra, Reese’s, ImmediatelyFast, BadOptimizations, EntityCulling, MoreCulling, EMF, ETF, Continuity, EnhancedVisuals, ItemPhysic Lite, Xaero’s Minimap, Mod Menu, EMI Let’s Do Compat, Keybind Fix, Crash Assistant.' },
-    { group: 'Nhóm mod chỉ cài trên Server (trong Wiki)', count: M.serverOnlyGroups, source: 'Cấu hình Server v2', note: 'YUNG’s Series, Dungeons Arise, Dungeons & Taverns, Moog’s Structures, Repurposed Structures, Structory, True Ending, EasyAuth, Mc2Discord, Veinminer Server, Starter Kit, ServerCore/Perf, Trek (Cristel Lib), Spark Profiler, Healing Campfire.' }
+    { group: 'Nhóm mod chỉ cài trên Server (trong Wiki)', count: M.serverOnlyGroups, source: 'Cấu hình Server hiện hành', note: 'YUNG’s Series, Dungeons Arise, Dungeons & Taverns, Moog’s Structures, Repurposed Structures, Structory, True Ending, EasyAuth, Mc2Discord, Veinminer Server, Starter Kit, ServerCore/Perf, Trek (Cristel Lib), Spark Profiler, Healing Campfire, Neo Enchant+, FTB Essentials.' }
   ],
   extraServerConfigsSeen: [
-    'c2me.toml (C2ME đa luồng chunk)',
+    'c2me.toml (C2ME đa luồng chunk — tối ưu cho Ryzen 9 7950X 250% vCPU)',
     'vmp.properties (Very Many Players)',
     'chunksmith/tasks/minecraft/overworld.properties (Pre-gen, đã tắt cancelled=true)',
     'sparsestructures.json5 (spreadFactor = 0.75)',
@@ -9811,7 +9965,11 @@ window.OMEN_INVENTORY_SUMMARY = (function (WC) {
     'structure_layout_optimizer.jsonc (Structure Layout Optimizer)',
     'betteroceanmonuments-fabric-1_21.toml (YUNG’s Better Ocean Monuments)',
     'spark/activity.json (Spark profiler)',
-    'healingcampfire (Healing Campfire Server-side)'
+    'healingcampfire (Healing Campfire Server-side)',
+    'neoenchant 5.14.0 (Neo Enchant+ Server-side)',
+    'config/ftbessentials.snbt (FTB Essentials — /tpa, /back, /home, /rtp cân bằng)',
+    'OmenWorld/datapacks/OmenSMP6_Fix_TF_Signs_1.21.1.zip (Xóa/chuyển 16 công thức biển Twilight Forest → Oak Sign)',
+    'mods/porting_lib_entity-3.1.0+1.21.1.jar (Bản vá standalone chống crash/kick Twilight Forest)'
   ]
   };
 })(window.WIKI_CONFIG);
@@ -9838,13 +9996,15 @@ window.OMEN_CONFIG_REF = [
   { mod: 'ServerCore', file: 'servercore/config.yml', key: 'activation-range (zombie / monster / default)', defVal: '16 / 32 / 16 (tick 20)', omenVal: '32 / 48 / 24 (tick 10–15)', cat: 'Performance', status: 'override', restart: 'Reload / Restart', desc: 'Giữ zombie (UndeadNights/ZombieAwareness) và quái thường phản hồi mượt khi combat tầm trung–xa.' },
   { mod: 'ServerCore', file: 'servercore/config.yml', key: 'breeding-cap (villagers / animals)', defVal: '32 / 32 (range 64)', omenVal: '32 / 32 (range 64)', cat: 'Performance', status: 'config', restart: 'Reload / Restart', desc: 'Chống lag do nhốt quá nhiều dân làng hoặc gia súc trong cùng 1 khu.' },
   { mod: 'ChunkSmith', file: 'chunksmith/tasks/minecraft/overworld.properties', key: 'cancelled / radius / shape', defVal: 'false / 10000.0 / square', omenVal: 'true / 5000.0 / square', cat: 'Performance', status: 'override', restart: 'Restart server', desc: 'Tắt tác vụ pre-gen quá tải bán kính lớn để máy chủ tắt/khởi động ổn định và giữ TPS mượt.' },
-  { mod: 'C2ME', file: 'c2me.toml', key: 'globalExecutorParallelism', defVal: '"default"', omenVal: '"default" (khuyến nghị 1 nếu deadlock tái diễn)', cat: 'Performance', status: 'config', restart: 'Restart server', desc: 'Số luồng tạo chunk song song; tự ghi chú tương thích riêng với twilightforest@4.8.796.' },
+  { mod: 'C2ME', file: 'c2me.toml', key: 'globalExecutorParallelism / maxConcurrentChunkLoads', defVal: '"default"', omenVal: 'Giới hạn 2 luồng / 6 chunk đồng thời (khuyến nghị trên Ryzen 9 7950X 250% vCPU)', cat: 'Performance', status: 'config', restart: 'Restart server', desc: 'Tối ưu luồng tạo chunk song song vừa vặn 250% vCPU, tránh tranh chấp CPU với main tick thread.' },
   { mod: 'Packet Fixer', file: 'packetfixer.properties', key: 'allSizesUnlimited / nbtMaxSize / packetSize', defVal: 'nbt 2MB / packet 1MB', omenVal: 'false / 16MB / 16MB (decoder 32MB, chunk 8MB)', cat: 'Performance', status: 'override', restart: 'Restart server & client', desc: 'Đủ chỗ cho packet modpack lớn nhưng không mở vô hạn để tránh DoS/tràn bộ nhớ.' },
   { mod: 'VMP', file: 'vmp.properties', key: 'exp_use_optimized_chunk_ticking_iteration', defVal: 'false', omenVal: 'false', cat: 'Performance', status: 'config', restart: 'Restart server', desc: 'Giữ tắt tối ưu thử nghiệm để đảm bảo ổn định tick chunk modded.' },
 
   // Combat & TaCZ
-  { mod: 'TaCZ Tweaks', file: 'tacztweaks.json', key: 'bulletDamageMultiplier (PvE / PvP)', defVal: '1.0 / 1.0', omenVal: '0.7× / 0.45×', cat: 'Combat', status: 'override', restart: 'Restart server', desc: 'Giảm sốc sát thương đạn giữa người với người và cân bằng PvE.' },
-  { mod: 'TaCZ Tweaks', file: 'tacztweaks.json', key: 'explosiveDamageMultiplier (PvE / PvP)', defVal: '1.0 / 1.0', omenVal: '0.75× / 0.50×', cat: 'Combat', status: 'override', restart: 'Restart server', desc: 'Cân bằng RPG/lựu đạn diện rộng.' },
+  { mod: 'TaCZ Tweaks', file: 'tacztweaks.json', key: 'balancing.damage / playerDamage (PvE / PvP)', defVal: '1.0 / 1.0 (cũ: 0.7× / 0.45×)', omenVal: `${window.WIKI_CONFIG.tacztweaks.damageMultiplier.toFixed(2)}× / ${window.WIKI_CONFIG.tacztweaks.playerDamageMultiplier.toFixed(2)}×`, cat: 'Combat', status: 'override', restart: 'Restart server', desc: 'Buff sát thương súng PvE để hạ zombie/skeleton gọn gàng (P90 2–3 viên), giữ PvP cân bằng.' },
+  { mod: 'TaCZ Tweaks', file: 'tacztweaks.json', key: 'balancing.explosionDamage / playerExplosionDamage', defVal: '1.0 / 1.0 (cũ: 0.75× / 0.50×)', omenVal: `${window.WIKI_CONFIG.tacztweaks.explosionDamageMultiplier.toFixed(2)}× / ${window.WIKI_CONFIG.tacztweaks.playerExplosionDamageMultiplier.toFixed(2)}×`, cat: 'Combat', status: 'override', restart: 'Restart server', desc: 'Buff vũ khí nổ RPG/lựu đạn cho PvE Boss & Horde, vẫn giữ mức an toàn cho PvP.' },
+  { mod: 'TaCZ Tweaks', file: 'tacztweaks.json', key: 'headshot / playerHeadshot / armorIgnore', defVal: '1.0 / 1.0 / 1.0', omenVal: `${window.WIKI_CONFIG.tacztweaks.headshotMultiplier.toFixed(2)}× / ${window.WIKI_CONFIG.tacztweaks.playerHeadshotMultiplier.toFixed(1)}× / ${window.WIKI_CONFIG.tacztweaks.armorIgnoreMultiplier.toFixed(2)}×`, cat: 'Combat', status: 'override', restart: 'Restart server', desc: 'Tăng sát thương bắn đầu PvE (+30%) và tăng xuyên giáp (+25%) giúp súng mạnh trước quái mặc giáp & Boss.' },
+  { mod: 'TaCZ Tweaks', file: 'tacztweaks.json', key: 'rpm / speed / aimTime / recoil (vertical & horizontal)', defVal: '1.0 / 1.0 / 1.0 / 1.0', omenVal: `${window.WIKI_CONFIG.tacztweaks.rpmMultiplier.toFixed(2)}× / ${window.WIKI_CONFIG.tacztweaks.speedMultiplier.toFixed(2)}× / ${window.WIKI_CONFIG.tacztweaks.aimTimeMultiplier.toFixed(2)}× / ${window.WIKI_CONFIG.tacztweaks.recoilMultiplier.toFixed(2)}×`, cat: 'Combat', status: 'override', restart: 'Restart server', desc: 'Tăng tốc bắn +10%, vận tốc đạn +15%, ngắm ADS nhanh hơn 15% và giảm độ giật 10%.' },
   { mod: 'TaCZ Tweaks', file: 'tacztweaks.json', key: 'unload.enabled', defVal: 'true', omenVal: 'false (phím tách riêng: F7)', cat: 'Combat', status: 'override', restart: 'Restart client/server', desc: 'Khắc phục lỗi "No ammo to unload" khó chịu khi nạp đạn vô hạn ở Creative/Survival.' },
   { mod: 'TaCZ', file: 'tacz-common.toml', key: 'GlobalBulletSpeedModifier / IgniteBlock', defVal: '1.0 / true', omenVal: '1.25 / false', cat: 'Combat', status: 'override', restart: 'Restart server & client', desc: 'Đạn bay gọn hơn 25% và không bắn cháy nhà gỗ của người chơi.' },
   { mod: 'TaCZ', file: 'tacz-client.toml', key: 'RenderCreativePackSidebar / RenderMuzzleSmoke', defVal: 'true / true', omenVal: 'false / false', cat: 'Visual', status: 'override', restart: 'Restart client', desc: 'Hiển thị đủ súng & đạn trong tab Creative và tránh lỗi khói súng trắng/giật FPS trên điện thoại.' },
@@ -9870,6 +10030,9 @@ window.OMEN_CONFIG_REF = [
   { mod: 'Serene Seasons', file: 'sereneseasons/seasons.toml', key: 'sub_season_duration / progress_season_while_offline', defVal: '8 ngày / false', omenVal: '8 ngày mỗi tiểu mùa · false · chỉ Overworld', cat: 'Events', status: 'config', restart: 'Restart server', desc: 'Mùa không trôi khi server không có người chơi online; bật tuyết/băng và đổi màu lá.' },
   { mod: 'AdventureZ', file: 'adventurez.json5', key: 'allow_blackstone_golem_summoning / allow_the_eye_summoning', defVal: 'true / true', omenVal: 'true / true (allow_ender_dragon_nether_portal = false)', cat: 'Gameplay', status: 'config', restart: 'Restart server', desc: 'Bản 1.5.3+1.21.1 là mới nhất cho 1.21.1; Blackstone Golem có AI gốc hạn chế (MeleeAttackGoal vanilla).' },
   { mod: 'Twilight Forest', file: 'twilightforest-common.toml', key: 'disablePortalCreation / originDimension / casketUUIDLocking', defVal: 'false / minecraft:overworld / false', omenVal: 'false / minecraft:overworld / false', cat: 'Progression', status: 'config', restart: 'Restart server', desc: 'Không khóa cổng bằng config — nếu ném kim cương bị nảy ra, kiểm tra lại 12 bông hoa vanilla & nước nguồn đầy đủ.' },
+  { mod: 'Twilight Forest (Datapack Fix)', file: 'OmenWorld/datapacks/OmenSMP6_Fix_TF_Signs_1.21.1.zip', key: '16 công thức biển hiệu (8 loại gỗ × sign & hanging_sign)', defVal: 'Chế ra biển gỗ Twilight Forest', omenVal: 'Đổi toàn bộ đầu ra sang minecraft:oak_sign / oak_hanging_sign', cat: 'Gameplay', status: 'override', restart: '/reload hoặc Restart server', desc: 'Xóa biển gỗ Twilight khỏi chế tạo để chặn triệt để lỗi crash client SignRenderer (NullPointerException) khi đặt biển.' },
+  { mod: 'Porting Lib Entity (Patch)', file: 'mods/porting_lib_entity-3.1.0+1.21.1.jar', key: 'Ghi đè module porting_lib_entity trong Twilight Forest', defVal: '3.1.0-beta.93 (lỗi getCures StackOverflow)', omenVal: '3.1.0+1.21.1 standalone (350 KB, không thêm registry lạ)', cat: 'Performance', status: 'override', restart: 'Restart server', desc: 'Vá triệt để lỗi sập server StackOverflowError & kick kết nối của Twilight Forest 4.8.796 mà Client không cần cài thêm gì.' },
+  { mod: 'Neo Enchant+', file: 'mods/neoenchant (Server-side)', key: 'Data-driven Enchantments 1.21.1', defVal: 'Chưa cài ở v2 cũ', omenVal: 'NeoEnchant 5.14.0 (Server-side)', cat: 'Progression', status: 'admin', restart: 'Restart server', desc: 'Thêm bộ phù phép mới phía Server (rương Lootr, dân làng Thủ thư, Bàn Phù Phép); Client không cần cài thêm mod.' },
 
   // World Gen & Gameplay
   { mod: 'Server (Minecraft)', file: 'server.properties', key: 'allow-nether', defVal: 'true', omenVal: 'false (Giai đoạn 1)', cat: 'Progression', status: 'admin', restart: 'Restart server', desc: 'Khóa Nether tạm thời ở Giai đoạn 1 để ngăn speedrun lên Netherite quá sớm.' },
@@ -9884,10 +10047,24 @@ window.OMEN_CONFIG_REF = [
   { mod: 'EasyAuth', file: 'EasyAuth/extended.conf', key: 'min-password-length / ip-limit / hide-inventory', defVal: 'mặc định', omenVal: 'min 6 ký tự · chặn trùng tên online · tối đa 3 tài khoản/IP · ẩn túi đồ khi chưa login', cat: 'Permissions', status: 'override', restart: 'Restart server', desc: 'Bảo vệ tài khoản offline/crack; đứng bất động & bất tử cho tới khi /login.' },
   { mod: 'Trek (Cristel Lib)', file: 'cristellib/mr_trek/structure_placement_config.json5', key: 'villages / end_cities spacing', defVal: 'Theo datapack Trek', omenVal: `villages spacing ${window.WIKI_CONFIG.mrTrek.villagesSpacing} (sep ${window.WIKI_CONFIG.mrTrek.villagesSeparation}) · end_cities spacing ${window.WIKI_CONFIG.mrTrek.endCitiesSpacing}`, cat: 'World Gen', status: 'config', restart: 'Restart server', desc: 'Khoảng cách phân bố công trình mở rộng từ gói Trek.' },
   { mod: 'Spark', file: 'spark/config.json', key: 'backgroundProfiler', defVal: 'true', omenVal: String(window.WIKI_CONFIG.spark.backgroundProfiler), cat: 'Performance', status: 'config', restart: 'Restart server', desc: 'Theo dõi hiệu năng TPS/MSPT nền phía máy chủ để kịp thời tối ưu khi đông người chơi.' },
+  { mod: 'FTB Essentials', file: 'config/ftbessentials.snbt', key: 'tpa / back / home / spawn / rtp / misc', defVal: 'Mặc định bật cả portable UI & rtp 25000', omenVal: 'tpa(cd 10s) · back(cd 30s, max 10, cả khi chết) · home(max 2, cd 30s, warmup 3s) · spawn/warp(cd 30s, warmup 3s) · rtp(Overworld 500–4000, cd 900s, warmup 5s) · TẮT anvil/crafting/enderchest/smithing/stonecutter/near', cat: 'Permissions', status: 'override', restart: 'Reload / Restart server', desc: 'Cung cấp lệnh tiện ích SMP (/tpa, /back, /home, /rtp) nhưng chặn combat-log, bảo vệ CPU/NVMe và tắt lệnh mở rương/radar từ xa.' },
   { mod: 'Mc2Discord', file: 'mc2discord.toml', key: 'Discord bridge (#mc-chat)', defVal: 'Tắt', omenVal: 'Kết nối Discord OmenSMP6 (token bảo mật giữ riêng trên server)', cat: 'Permissions', status: 'config', restart: 'Restart server', desc: 'Đồng bộ chat in-game ↔ Discord cho cộng đồng OmenSMP6.' }
 ];
 
 window.OMEN_CHANGELOG = [
+  {
+    date: '2026-12-31',
+    tag: 'Server & Wiki Sync v7',
+    type: 'server',
+    title: 'Nâng cấp CPU Ryzen 9 7950X, Buff súng TaCZ, thêm Neo Enchant+ & FTB Essentials, xóa biển Twilight',
+    items: [
+      'Hạ tầng máy chủ mới: chuyển CPU từ AMD EPYC 9J14 sang AMD Ryzen 9 7950X (250% vCPU · 8 GB RAM) và cập nhật IP chính thức siubel.quangangg.online:22465.',
+      'Buff cân bằng toàn diện súng TaCZ (tacztweaks.json): Sát thương PvE 0.70× → 1.35×, PvP 0.45× → 0.55×, Nổ PvE 0.75× → 1.15×, Nổ PvP 0.50× → 0.55×, Headshot PvE 1.30×, Xuyên giáp 1.25×, RPM 1.10×, Vận tốc đạn 1.15×, Ngắm ADS 0.85×, Độ giật 0.90×.',
+      'Bổ sung 2 mod Server-side mới (Client không cần tải thêm): Neo Enchant+ (5.14.0 — hệ thống phù phép data-driven mới) và FTB Essentials (2101.1.10 — lệnh /tpa, /back, /home, /spawn, /rtp, /trashcan đã cấu hình chống combat-log & tắt portable UI/near).',
+      'Xóa toàn bộ 16 công thức biển hiệu gỗ Twilight Forest (đổi đầu ra sang Oak Sign / Oak Hanging Sign qua datapack OmenSMP6_Fix_TF_Signs_1.21.1.zip) để chặn triệt để crash client SignRenderer, đồng thời vá porting_lib_entity 3.1.0+1.21.1 ổn định server.',
+      'Nâng cấp trang chi tiết mod (#/mod/:id) lấy mô tả trực tiếp từ Modrinth API v2 kèm bộ nhớ đệm 24 giờ và đồng bộ toàn bộ 124 Client + 17 nhóm Server-side (141 mục).'
+    ]
+  },
   {
     date: '2026-12-23',
     tag: 'Wiki Blueprint v6',
@@ -10251,9 +10428,9 @@ window.OMEN_CHANGELOG = [
       idx.push(item);
     };
     add({ type: 'Hướng dẫn', title: 'Cài đặt OmenSMP6 cho Android (Zalith 2 + MobileGlues) & PC', desc: 'Tải 3 bộ cài, RAM, cờ JVM G1GC, cấu hình MobileGlues và phím bấm.', route: '#/start', kw: 'android zalith mobileglues pc windows ram jvm java 21 mrpack keybind download tai ve' });
-    add({ type: 'Hướng dẫn', title: 'Chiến đấu & Vũ khí TaCZ, Better Combat, Combat Roll', desc: 'Chế súng Gunsmith Table, nạp đạn phím R, giảm thanh, sát thương PvE/PvP 0.7x/0.45x.', route: '#/combat', kw: 'tacz gun sung rpg dan reload suppress giam thanh better combat roll pvp pve' });
-    add({ type: 'Hướng dẫn', title: 'Lộ trình Phát triển (Ngày 1 → Giai đoạn 1 → Nether → The End)', desc: 'Sinh tồn ngày đầu, Horde Night ngày 5, khóa Nether Giai đoạn 1, Twilight Forest, 12 mắt End Remastered.', route: '#/progression', kw: 'ngay 1 progression nether lock giai doan 1 twilight end remastered' });
-    add({ type: 'Server', title: 'Thông tin Server, Cấu hình AMD EPYC, Luật SMP & Discord', desc: 'IP server, Discord Mc2Discord, phần cứng 500% vCPU 8GB RAM 30GB NVMe, luật chơi.', route: '#/server', kw: 'server ip discord hardware cpu ram luat easyauth register login' });
+    add({ type: 'Hướng dẫn', title: 'Chiến đấu & Vũ khí TaCZ, Better Combat, Combat Roll', desc: 'Chế súng Gunsmith Table, nạp đạn phím R, giảm thanh, sát thương đã buff PvE 1.35× / PvP 0.55×, xuyên giáp 1.25×.', route: '#/combat', kw: 'tacz gun sung rpg dan reload suppress giam thanh better combat roll pvp pve buff headshot xuyen giap p90' });
+    add({ type: 'Hướng dẫn', title: 'Lộ trình Phát triển (Ngày 1 → Giai đoạn 1 → Nether → The End)', desc: 'Sinh tồn ngày đầu, Horde Night ngày 5, khóa Nether Giai đoạn 1, Twilight Forest, Neo Enchant+, 12 mắt End Remastered.', route: '#/progression', kw: 'ngay 1 progression nether lock giai doan 1 twilight end remastered neoenchant neo enchant' });
+    add({ type: 'Server', title: 'Thông tin Server, Cấu hình AMD Ryzen 9 7950X, Lệnh /tpa /back & Luật SMP', desc: 'IP server, Discord Mc2Discord, phần cứng AMD Ryzen 9 7950X 250% vCPU 8GB RAM, lệnh FTB Essentials & luật chơi.', route: '#/server', kw: 'server ip discord hardware cpu ram ryzen 7950x luat easyauth register login tpa back home rtp spawn ftb essentials' });
 
     window.OMEN_SURVIVAL.forEach(s => {
       add({
@@ -10466,7 +10643,7 @@ window.OMEN_CHANGELOG = [
         badge: 'Chiến đấu & Trang bị',
         badgeCls: 'badge-info',
         title: 'Chế súng TaCZ, cận chiến mượt & né đòn có nhịp',
-        desc: 'Chế súng & phụ kiện tại Gunsmith Table (cân bằng sát thương PvE 0.7× / PvP 0.45×), kết hợp hoạt ảnh vung vũ khí Better Combat và phím lăn né Left Alt.',
+        desc: `Chế súng & phụ kiện tại Gunsmith Table (đã buff PvE ${window.WIKI_CONFIG.tacztweaks.damageMultiplier.toFixed(2)}× / PvP ${window.WIKI_CONFIG.tacztweaks.playerDamageMultiplier.toFixed(2)}× · xuyên giáp ${window.WIKI_CONFIG.tacztweaks.armorIgnoreMultiplier.toFixed(2)}×), kết hợp hoạt ảnh vung vũ khí Better Combat và phím lăn né Left Alt.`,
         tags: ['TaCZ Refabricated', 'Better Combat', 'Combat Roll'],
         cta: 'Xem Cẩm nang Chiến đấu →',
         route: '#/combat',
@@ -10600,7 +10777,7 @@ window.OMEN_CHANGELOG = [
         <div class="hero-metrics">
           <div class="metric-box"><div class="metric-val">${window.WIKI_CONFIG.meta.mrpackTotal} Client + ${window.WIKI_CONFIG.meta.serverOnlyGroups} Server</div><div class="metric-lbl">Toàn bộ mod đã kiểm chứng</div></div>
           <div class="metric-box"><div class="metric-val">${tunedCount} Mod tinh chỉnh</div><div class="metric-lbl">Cân bằng riêng cho SMP dài hạn</div></div>
-          <div class="metric-box"><div class="metric-val">AMD EPYC 9J14</div><div class="metric-lbl">500% vCPU · 8→10GB RAM</div></div>
+          <div class="metric-box"><div class="metric-val">AMD Ryzen 9 7950X</div><div class="metric-lbl">250% vCPU · 8 GB RAM</div></div>
           <div class="metric-box"><div class="metric-val">Giai đoạn 1</div><div class="metric-lbl">Overworld + Twilight (Nether khóa)</div></div>
         </div>
       </div>
@@ -11947,6 +12124,12 @@ window.OMEN_CHANGELOG = [
             <tbody>
               <tr><td><code>/register &lt;matkhau&gt; &lt;matkhau&gt;</code></td><td>Đăng ký tài khoản EasyAuth lần đầu vào server (tối thiểu 6 ký tự).</td><td><button type="button" class="btn btn-sm" data-copy="/register " data-clabel="/register">${IC.copy}</button></td></tr>
               <tr><td><code>/login &lt;matkhau&gt;</code></td><td>Đăng nhập EasyAuth cho các lần vào tiếp theo.</td><td><button type="button" class="btn btn-sm" data-copy="/login " data-clabel="/login">${IC.copy}</button></td></tr>
+              <tr><td><code>/tpa &lt;tên&gt;</code> · <code>/tpaccept</code></td><td>Gửi / chấp nhận yêu cầu dịch chuyển tới bạn bè (FTB Essentials · hồi 10s).</td><td><button type="button" class="btn btn-sm" data-copy="/tpa " data-clabel="/tpa">${IC.copy}</button></td></tr>
+              <tr><td><code>/back</code></td><td>Quay lại vị trí vừa dịch chuyển hoặc nơi vừa chết (hồi 30s, lưu tối đa 10 mốc).</td><td><button type="button" class="btn btn-sm" data-copy="/back" data-clabel="/back">${IC.copy}</button></td></tr>
+              <tr><td><code>/sethome &lt;tên&gt;</code> · <code>/home &lt;tên&gt;</code></td><td>Đặt và về nhà nhanh (tối đa 2 nhà · hồi 30s · đứng yên 3s).</td><td><button type="button" class="btn btn-sm" data-copy="/home " data-clabel="/home">${IC.copy}</button></td></tr>
+              <tr><td><code>/spawn</code></td><td>Dịch chuyển về Spawn chính của thế giới (hồi 30s · đứng yên 3s).</td><td><button type="button" class="btn btn-sm" data-copy="/spawn" data-clabel="/spawn">${IC.copy}</button></td></tr>
+              <tr><td><code>/rtp</code></td><td>Dịch chuyển ngẫu nhiên ở Overworld bán kính 500–4000 block (hồi 15 phút · đứng yên 5s).</td><td><button type="button" class="btn btn-sm" data-copy="/rtp" data-clabel="/rtp">${IC.copy}</button></td></tr>
+              <tr><td><code>/trashcan</code> · <code>/kickme</code></td><td>Mở thùng rác hủy đồ thừa hoặc tự ngắt kết nối khi bị kẹt/desync.</td><td><button type="button" class="btn btn-sm" data-copy="/trashcan" data-clabel="/trashcan">${IC.copy}</button></td></tr>
               <tr><td><code>/graves</code></td><td>Xem danh sách tọa độ các bia mộ Universal Graves của bạn.</td><td><button type="button" class="btn btn-sm" data-copy="/graves" data-clabel="/graves">${IC.copy}</button></td></tr>
               <tr><td><code>/ftbteams party create</code></td><td>Tạo tổ đội FTB Teams để miễn bắn nhầm súng TaCZ &amp; chia sẻ tiến trình Quests.</td><td><button type="button" class="btn btn-sm" data-copy="/ftbteams party create" data-clabel="/ftbteams party create">${IC.copy}</button></td></tr>
               <tr><td><code>!list</code> (trên kênh Discord)</td><td>Xem số lượng &amp; tên người chơi đang online từ Discord (Mc2Discord).</td><td><button type="button" class="btn btn-sm" data-copy="!list" data-clabel="!list">${IC.copy}</button></td></tr>
